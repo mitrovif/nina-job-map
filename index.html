@@ -104,6 +104,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .t{font-weight:600;line-height:1.25}.e{font-size:14px;color:var(--grey)}
 .d{font-size:13px;text-align:end;white-space:nowrap}.d b{display:block;font-weight:600;font-size:15px}
 .soon{color:var(--red)}
+.newtag{font-size:11px;font-weight:700;background:var(--red);color:#fff;padding:1px 6px;border-radius:8px;vertical-align:2px}
 .hidden{font-size:13px;color:var(--grey);margin:8px 0}
 .note{font-size:13px;color:var(--grey);margin-top:10px}
 </style>
@@ -174,10 +175,19 @@ const SR=[
 ["Beograd","Praćenje Erasmus+ projekata. Pozicija nalik NVO.","Traže četvorogodišnje studije",null,null],
 ["Beograd","Vođenje kancelarije i HR evidencija.","Radne dozvole za strance",null,null],
 ["Šimanovci","Kalendar, zapisnici, dokumentacija.","B kategorija; daleko",null,null],
-["Beograd","Kancelarijska operativa i dokumentacija.","Traže poznavanje radnog prava",null,null]
-]
-;
-const SECT=["corp", "ind", "corp", "ind", "corp", "trade", "trade", "trade", "trade", "serv", "ind", "corp", "ind", "corp", "trade", "corp", "trade", "serv", "trade", "corp", "serv", "trade", "trade", "ngo", "corp", "corp", "corp", "ngo", "ngo", "trade", "trade", "ind", "trade", "corp", "ind", "trade", "trade", "ngo", "corp", "ind", "corp"];
+["Beograd","Kancelarijska operativa i dokumentacija.","Traže poznavanje radnog prava",null,null],
+["Voždovac, Tetovska 44", "Vođenje kancelarije: arhiva, evidencije, kadrovski dosijei, zapisnici sa sastanaka uprave. Traže srednju školu, 2 godine sličnog posla, MS Office i engleski.", "2 godine sličnog posla", null, null],
+["Palilula, Viline vode 6", "Kadrovska evidencija u velikoj firmi za obezbeđenje, blizu Pančevačkog mosta. Fakultet nije uslov.", "Traže 2 godine sličnog posla", null, null],
+["Vinča", "HR dokumentacija, praćenje ugovora, evidencija odmora i zarada. Isto postrojenje kao oglas za Office Assistant.", "Na određeno; iskustvo u HR administraciji, radno pravo, napredni Excel", null, null],
+["Beograd", "Izveštavanje i naplata potraživanja u NIS-u. Poželjan ekonomski fakultet, napredni Excel, engleski.", "Traže 2 godine, poželjno u naplati; SAP je prednost", null, null],
+["Zemun, Vojni put", "Rad sa kupcima, ponude i praćenje zahteva. Dovoljni su srednja škola i iskustvo sa kupcima.", "Dug put", null, null],
+["Čukarica, Radnička 4", "Zakazivanje servisnih termina u Porsche salonu.", "Tekst oglasa je slika; uslovi nisu provereni", null, null],
+["Od kuće", "Ažuriranje sadržaja sajtova velikih brendova, od kuće. Deset izvršilaca.", "Traže iskustvo sa CMS-om i Photoshopom; prva i druga smena", null, null],
+["Palilula, Dragoslava Srejovića", "Baza dobavljača, porudžbenice i planovi nabavke u Excelu.", "Traže 3 godine u nabavci; poželjna B kategorija", null, null],
+["Ripanj", "Plaćeni šestomesečni program kroz prodaju, logistiku, finansije i HR.", "Namenjeno svršenim studentima; daleko", null, null]
+];
+const SECT=["corp", "ind", "corp", "ind", "corp", "trade", "trade", "trade", "trade", "serv", "ind", "corp", "ind", "corp", "trade", "corp", "trade", "serv", "trade", "corp", "serv", "trade", "trade", "ngo", "corp", "corp", "corp", "ngo", "ngo", "trade", "trade", "ind", "trade", "corp", "ind", "trade", "trade", "ngo", "corp", "ind", "corp", "trade", "corp", "ind", "ind", "trade", "trade", "corp", "corp", "trade"];
+const NEWFROM=41;
 const HOME=PUBLIC?[44.871,20.643]:[44.884,20.668], BRIDGE=[44.823,20.488], TERAZIJE=[44.8135,20.4605];
 const HOMELBL=PUBLIC?{en:"Home, Pančevo",sr:"Kuća, Pančevo"}:{en:"Home, K3",sr:"Kuća, K3"};
 const J=[
@@ -221,7 +231,16 @@ const J=[
 [53,"Savetnik za projekte, Erasmus+","Fondacija Tempus","Belgrade","2026-12-22","","Monitoring Erasmus+ projects. NGO type role.","Needs a 4-year degree","https://poslovi.infostud.com/posao/savetnik-za-projekte-u-oblasti-visokog-obrazovanja/fondacija-tempus/771192","g"],
 [52,"Office & Operations Manager","MG Group HR Services","Belgrade","2026-12-24","","Office running and HR records.","Foreign worker permits","https://poslovi.infostud.com/posao/menadzer-za-kadrovske-i-operativne-poslove-office-operations-manager/mg-group-hr-services-doo/770707","g"],
 [51,"Poslovni asistent direktora","Sika Srbija","Šimanovci","2026-12-26","","Calendar, minutes, documents.","B licence; far","https://poslovi.infostud.com/posao/poslovni-asistent-generalnog-direktora/sika-srbija-doo/771029",[44.873,20.09]],
-[44,"HR Operations Specialist","ESB Hub","Belgrade","2026-12-22","","Office operations and documents.","Needs labour law","https://poslovi.infostud.com/posao/hr-operations-specialist/esb-hub/770327","g"]
+[44,"HR Operations Specialist","ESB Hub","Belgrade","2026-12-22","","Office operations and documents.","Needs labour law","https://poslovi.infostud.com/posao/hr-operations-specialist/esb-hub/770327","g"],
+[73, "Office Manager", "Aleksandar MN", "Voždovac, Tetovska 44", "2027-01-01", "", "Runs the office: archive, records, HR files, minutes of management meetings. Asks secondary school, 2 years of similar work, MS Office and English.", "2 years of similar work", "https://poslovi.infostud.com/posao/office-manager/aleksandar-mn-doo/771610", [44.7896, 20.4837]],
+[64, "HR Administrator", "G4S Secure Solutions", "Palilula, Viline vode 6", "2027-01-01", "", "HR records at a large security company, near Pančevački most. Degree not required.", "Asks 2 years in similar work", "https://poslovi.infostud.com/posao/hr-administrator/g4s-secure-solutions-doo/771644", [44.8198, 20.4848]],
+[65, "HR Administrator (maternity cover)", "Veolia Waste Vinča", "Vinča", "2027-01-01", "", "HR documents, contract tracking, leave and payroll records. Same plant as the Office Assistant job.", "Fixed term; HR admin experience, labour law, advanced Excel", "https://poslovi.infostud.com/posao/hr-administrator/veolia-waste-vinca-operator-do/771699", [44.7735, 20.5905]],
+[65, "Koordinator za izveštavanje i naplatu potraživanja", "NIS", "Belgrade", "2026-12-31", "", "Reporting and collecting receivables at NIS. Economics degree preferred, advanced Excel, English.", "Asks 2 years, ideally in collections; SAP a plus", "https://poslovi.infostud.com/posao/koordinator-za-izvestavanje-i-naplatu-potrazivanja/nis-naftna-industrija-srbije/771929", "g"],
+[66, "Saradnik za prodaju i korisničku podršku", "Platinum", "Zemun, Vojni put", "2027-01-02", "", "Customer contact, offers and follow-up. Secondary school and customer experience are enough.", "Long commute", "https://poslovi.infostud.com/posao/saradnik-za-prodaju-i-korisnicku-podrsku/platinum-doo/771835", [44.8415, 20.3763]],
+[63, "Termin planer", "Porsche Inter Auto S", "Čukarica, Radnička 4", "2027-01-01", "", "Schedules service appointments at the Porsche dealer.", "Ad text is an image; requirements unchecked", "https://poslovi.infostud.com/posao/termin-planer/porsche-inter-auto-s-doo/771683", [44.7852, 20.4139]],
+[61, "Junior Web Publisher", "Cheil Adriatic", "Remote", "2027-01-01", "", "Updates website content for big brands, from home. Ten openings.", "Asks CMS and Photoshop experience; first and second shift", "https://poslovi.infostud.com/posao/junior-web-publisher/cheil-adriatic-doo/771786", null],
+[57, "Referent nabavke i komercijale", "Atalian Global Services", "Palilula, Dragoslava Srejovića", "2027-01-01", "", "Supplier database, orders and purchase plans in Excel.", "Asks 3 years in procurement; B licence preferred", "https://poslovi.infostud.com/posao/referent-nabavke-i-komercijale/atalian-global-services-rs-doo/771549", [44.8033, 20.5215]],
+[54, "Talent Program Associate (6 months)", "Bilstein Group", "Ripanj", "2027-01-01", "", "Paid six-month rotation through sales, logistics, finance and HR.", "Aimed at recent graduates; far", "https://poslovi.infostud.com/posao/talent-program-associate/bilstein-group-south-east-euro/771792", [44.639, 20.5204]]
 ].map((r,i)=>({id:i,rating:r[0],role:r[1],emp:r[2],place:r[3],close:r[4],pay:r[5],why:r[6],flag:r[7],url:r[8],pos:r[9],
   sector:SECT[i],place_sr:SR[i][0],why_sr:SR[i][1],flag_sr:SR[i][2],hours:SR[i][3],payMin:SR[i][4]}));
 
@@ -235,7 +254,7 @@ en:{title:n=>`Nina's job map: ${n} openings`,intro:"Pins show the fit score from
  fAll:"All",fRemote:"From home",fPan:"Pančevo",fBg:"Belgrade",
  stApply:"Apply",stHome:"From home",stIn45:m=>"Within 45 min "+(m=="car"?"by car":"by bus and train"),stSoon:"Closing in 3 days",stTime:"Home in time",
  fromHome:"from home",min:"min",h:"h",closed:"closed",today:"closes today",tomorrow:"closes tomorrow",left:n=>n+" days left",dShort:n=>n+" d",todayShort:"today",
- fit:"Fit",where:"Where",commute:"Commute",pay:"Pay",deadline:"Deadline",hours:"Hours",watch:"Watch",ad:"Open the ad",sector:"Sector",sec:{ngo:"NGO and international",ind:"Oil, energy and industry",corp:"Corporate and finance",trade:"Trade and logistics",serv:"Gym, food and services"},noAddr:"No address in the ad; the pin is only placed near the centre.",roadKm:k=>`Road distance by car: ${k} km (route from OpenStreetMap; the minutes are still estimates).`,dirCar:"Directions by car",dirPt:"Directions by bus and train",dirNote:"Opens Google Maps with real routes and today's traffic. Pins are approximate, so check the address in the ad.",noPay:"Not in the ad",none:"None",
+ fit:"Fit",where:"Where",commute:"Commute",pay:"Pay",deadline:"Deadline",hours:"Hours",watch:"Watch",ad:"Open the ad",newTag:"New",sector:"Sector",sec:{ngo:"NGO and international",ind:"Oil, energy and industry",corp:"Corporate and finance",trade:"Trade and logistics",serv:"Gym, food and services"},noAddr:"No address in the ad; the pin is only placed near the centre.",roadKm:k=>`Road distance by car: ${k} km (route from OpenStreetMap; the minutes are still estimates).`,dirCar:"Directions by car",dirPt:"Directions by bus and train",dirNote:"Opens Google Maps with real routes and today's traffic. Pins are approximate, so check the address in the ad.",noPay:"Not in the ad",none:"None",
  cBoth:(c,p)=>`about ${c} by car, ${p} by bus and train`,
  hrsEve:"Evening shift (works from home)",hrsAssumed:e=>`Not in the ad; assumed to end ${e}`,
  homeAt:t=>`Home at about ${t}`,lateBy:m=>`${m} min after her limit`,
@@ -262,7 +281,7 @@ sr:{title:n=>`Ninina mapa poslova: ${n} oglasa`,intro:"Pinovi pokazuju ocenu ukl
  fAll:"Svi",fRemote:"Od kuće",fPan:"Pančevo",fBg:"Beograd",
  stApply:"Prijavi se",stHome:"Od kuće",stIn45:m=>"Do 45 min "+(m=="car"?"kolima":"autobusom i vozom"),stSoon:"Rok za 3 dana",stTime:"Stiže kući na vreme",
  fromHome:"od kuće",min:"min",h:"h",closed:"zatvoren",today:"rok danas",tomorrow:"rok sutra",left:n=>"još "+n+" dana",dShort:n=>n+" d",todayShort:"danas",
- fit:"Uklapanje",where:"Gde",commute:"Putovanje",pay:"Plata",deadline:"Rok",hours:"Radno vreme",watch:"Pazi",ad:"Otvori oglas",sector:"Sektor",sec:{ngo:"NVO i međunarodne",ind:"Nafta, energetika i industrija",corp:"Korporativno i finansije",trade:"Trgovina i logistika",serv:"Teretane, hrana i usluge"},noAddr:"Oglas nema adresu; pin je samo smešten blizu centra.",roadKm:k=>`Dužina puta kolima: ${k} km (ruta iz OpenStreetMap-a; minuti su i dalje procena).`,dirCar:"Put kolima",dirPt:"Put autobusom i vozom",dirNote:"Otvara Google mape sa pravim linijama i današnjom gužvom. Lokacije su približne, pa proveri adresu u oglasu.",noPay:"Nije navedena",none:"Nema",
+ fit:"Uklapanje",where:"Gde",commute:"Putovanje",pay:"Plata",deadline:"Rok",hours:"Radno vreme",watch:"Pazi",ad:"Otvori oglas",newTag:"Novo",sector:"Sektor",sec:{ngo:"NVO i međunarodne",ind:"Nafta, energetika i industrija",corp:"Korporativno i finansije",trade:"Trgovina i logistika",serv:"Teretane, hrana i usluge"},noAddr:"Oglas nema adresu; pin je samo smešten blizu centra.",roadKm:k=>`Dužina puta kolima: ${k} km (ruta iz OpenStreetMap-a; minuti su i dalje procena).`,dirCar:"Put kolima",dirPt:"Put autobusom i vozom",dirNote:"Otvara Google mape sa pravim linijama i današnjom gužvom. Lokacije su približne, pa proveri adresu u oglasu.",noPay:"Nije navedena",none:"Nema",
  cBoth:(c,p)=>`oko ${c} kolima, ${p} autobusom i vozom`,
  hrsEve:"Večernja smena (rad od kuće)",hrsAssumed:e=>`Nije navedeno; pretpostavka kraj u ${e}`,
  homeAt:t=>`Kući oko ${t}`,lateBy:m=>`${m} min posle njenog roka`,
@@ -474,7 +493,7 @@ function renderList(){
   $("hiddenNote").textContent=hid?t("hidden")(hid):"";
   $("list").innerHTML=L.map(j=>{const n=days(j),l=L_(j),late=lateMin(j);return `<li data-id="${j.id}" tabindex="0">
    <div class="r"><span style="background:${colr(j.rating)};color:${txt(j.rating)}">${j.rating}</span><small>${esc(t("verdict")[j.verdict])}</small></div>
-   <div><div class="t">${esc(j.role)}</div><div class="e">${esc(j.emp)} · ${esc(l.place)}${j.pay?" · "+esc(j.pay):""}</div></div>
+   <div><div class="t">${esc(j.role)}${j.id>=NEWFROM?` <span class="newtag">${esc(t("newTag"))}</span>`:""}</div><div class="e">${esc(j.emp)} · ${esc(l.place)}${j.pay?" · "+esc(j.pay):""}</div></div>
    <div class="d"><b class="${late?"late":""}">${esc(fmtMin(T(j)))}</b><span class="${n<=3?"soon":""}">${esc(fmtDate(j.close))}, ${esc(n<0?t("closed"):n===0?t("todayShort"):t("dShort")(n))}</span></div></li>`}).join("");
 }
 function renderFilters(){const F=[["all","fAll"],["remote","fRemote"],["pancevo","fPan"],["belgrade","fBg"]];
