@@ -85,7 +85,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 <div id="card" role="dialog" aria-live="polite"><button class="x" id="cardX" aria-label="Close">×</button><div id="cardBody"></div></div>
 </div>
 <div class="key" id="key"></div>
-<p class="credit" data-t="credit"></p>
+<details class="about"><summary data-t="aboutH"></summary><p class="credit" data-t="credit"></p></details>
 </section>
 
 <style>
@@ -109,6 +109,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .apptag{font-size:11px;font-weight:700;background:#1565c0;color:#fff;padding:1px 6px;border-radius:8px;vertical-align:2px}
 .newtag{font-size:11px;font-weight:700;background:var(--red);color:#fff;padding:1px 6px;border-radius:8px;vertical-align:2px}
 .hidden{font-size:13px;color:var(--grey);margin:8px 0}
+.about{margin:10px 0}.about summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--grey);padding:8px 0;min-height:32px}
 .linkbtn{background:none;border:0;padding:6px 0;font:inherit;font-weight:700;color:#1565c0;text-decoration:underline;cursor:pointer;min-height:32px}
 .jump{display:none}
 @media(max-width:960px){.seg button{padding:6px 10px;font-size:13px}.jump{display:block;margin:10px 0 4px;padding:12px 14px;background:var(--ink);color:var(--bg);text-align:center;font-weight:700;text-decoration:none}#list{max-height:none;overflow:visible}.credit{font-size:11px}#list li{padding:12px 4px}}
@@ -131,7 +132,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 <div class="bar"><span data-t="sortBy"></span><div class="seg" id="sorts"><button data-s="fit" aria-pressed="true" data-t="sFit"></button><button data-s="time" aria-pressed="false" data-t="sTime"></button><button data-s="due" aria-pressed="false" data-t="sDue"></button></div></div>
 <p class="hidden"><span id="hiddenNote"></span> <button type="button" id="showAll" class="linkbtn"></button></p>
 <ul id="list"></ul>
-<p class="note" data-t="note"></p>
+<details class="about"><summary data-t="noteH"></summary><p class="note" data-t="note"></p></details>
 </section>
 </div>
 
@@ -325,7 +326,7 @@ en:{title:n=>`Nina's job map: ${n} openings`,intro:"Pins show the fit score from
  fAll:"All",fRemote:"From home",fPan:"Pančevo",fBg:"Belgrade",
  stApply:"Applied",stTodo:"Still to do",stSkip:"Not applied",jump:"See the list of jobs",showAll:"Show all",stHome:"From home",stIn45:m=>"Within 45 min "+(m=="car"?"by car":"by bus and train"),stSoon:"Closing in 3 days",stTime:"Home in time",
  fromHome:"from home",min:"min",h:"h",closed:"closed",today:"closes today",tomorrow:"closes tomorrow",left:n=>n+" days left",dShort:n=>n+" d",todayShort:"today",
- fit:"Fit",where:"Where",commute:"Commute",pay:"Pay",deadline:"Deadline",hours:"Hours",watch:"Watch",ad:"Open the ad",newTag:"New",appliedTag:"Applied",skipTag:"Not applied",todoTag:"To do",openTag:"Open",stAllA:"Everything",stYes:"Applied",stNo:"Not applied yet",sector:"Sector",sec:{ngo:"NGO and international",ind:"Oil, energy and industry",corp:"Corporate and finance",trade:"Trade and logistics",serv:"Gym, food and services"},noAddr:"No address in the ad; the pin is only placed near the centre.",roadKm:k=>`Road distance by car: ${k} km (route from OpenStreetMap; the minutes are still estimates).`,dirCar:"Directions by car",dirPt:"Directions by bus and train",dirNote:"Opens Google Maps with real routes and today's traffic. Pins are approximate, so check the address in the ad.",noPay:"Not in the ad",none:"None",
+ fit:"Fit",where:"Where",commute:"Commute",pay:"Pay",deadline:"Deadline",hours:"Hours",watch:"Watch",ad:"Open the ad",newTag:"New",appliedTag:"Applied",aboutH:"About this map: sources and accuracy",noteH:"How commute times are estimated",secShort:{ngo:"NGO",ind:"Oil and industry",corp:"Corporate",trade:"Trade",serv:"Services"},skipTag:"Not applied",todoTag:"To do",openTag:"Open",stAllA:"Everything",stYes:"Applied",stNo:"Not applied yet",sector:"Sector",sec:{ngo:"NGO and international",ind:"Oil, energy and industry",corp:"Corporate and finance",trade:"Trade and logistics",serv:"Gym, food and services"},noAddr:"No address in the ad; the pin is only placed near the centre.",roadKm:k=>`Road distance by car: ${k} km (route from OpenStreetMap; the minutes are still estimates).`,dirCar:"Directions by car",dirPt:"Directions by bus and train",dirNote:"Opens Google Maps with real routes and today's traffic. Pins are approximate, so check the address in the ad.",noPay:"Not in the ad",none:"None",
  cBoth:(c,p)=>`about ${c} by car, ${p} by bus and train`,
  hrsEve:"Evening shift (works from home)",hrsAssumed:e=>`Not in the ad; assumed to end ${e}`,
  homeAt:t=>`Home at about ${t}`,lateBy:m=>`${m} min after her limit`,
@@ -352,7 +353,7 @@ sr:{title:n=>`Ninina mapa poslova: ${n} oglasa`,intro:"Pinovi pokazuju ocenu ukl
  fAll:"Svi",fRemote:"Od kuće",fPan:"Pančevo",fBg:"Beograd",
  stApply:"Prijavljeno",stTodo:"Još da se uradi",stSkip:"Bez prijave",jump:"Pogledaj listu poslova",showAll:"Prikaži sve",stHome:"Od kuće",stIn45:m=>"Do 45 min "+(m=="car"?"kolima":"autobusom i vozom"),stSoon:"Rok za 3 dana",stTime:"Stiže kući na vreme",
  fromHome:"od kuće",min:"min",h:"h",closed:"zatvoren",today:"rok danas",tomorrow:"rok sutra",left:n=>"još "+n+" dana",dShort:n=>n+" d",todayShort:"danas",
- fit:"Uklapanje",where:"Gde",commute:"Putovanje",pay:"Plata",deadline:"Rok",hours:"Radno vreme",watch:"Pazi",ad:"Otvori oglas",newTag:"Novo",appliedTag:"Prijavljeno",skipTag:"Bez prijave",todoTag:"Uraditi",openTag:"Otvoreno",stAllA:"Sve",stYes:"Prijavljeno",stNo:"Još bez prijave",sector:"Sektor",sec:{ngo:"NVO i međunarodne",ind:"Nafta, energetika i industrija",corp:"Korporativno i finansije",trade:"Trgovina i logistika",serv:"Teretane, hrana i usluge"},noAddr:"Oglas nema adresu; pin je samo smešten blizu centra.",roadKm:k=>`Dužina puta kolima: ${k} km (ruta iz OpenStreetMap-a; minuti su i dalje procena).`,dirCar:"Put kolima",dirPt:"Put autobusom i vozom",dirNote:"Otvara Google mape sa pravim linijama i današnjom gužvom. Lokacije su približne, pa proveri adresu u oglasu.",noPay:"Nije navedena",none:"Nema",
+ fit:"Uklapanje",where:"Gde",commute:"Putovanje",pay:"Plata",deadline:"Rok",hours:"Radno vreme",watch:"Pazi",ad:"Otvori oglas",newTag:"Novo",appliedTag:"Prijavljeno",aboutH:"O mapi: izvori i tačnost",noteH:"Kako je procenjeno vreme putovanja",secShort:{ngo:"NVO",ind:"Nafta i industrija",corp:"Korporativno",trade:"Trgovina",serv:"Usluge"},skipTag:"Bez prijave",todoTag:"Uraditi",openTag:"Otvoreno",stAllA:"Sve",stYes:"Prijavljeno",stNo:"Još bez prijave",sector:"Sektor",sec:{ngo:"NVO i međunarodne",ind:"Nafta, energetika i industrija",corp:"Korporativno i finansije",trade:"Trgovina i logistika",serv:"Teretane, hrana i usluge"},noAddr:"Oglas nema adresu; pin je samo smešten blizu centra.",roadKm:k=>`Dužina puta kolima: ${k} km (ruta iz OpenStreetMap-a; minuti su i dalje procena).`,dirCar:"Put kolima",dirPt:"Put autobusom i vozom",dirNote:"Otvara Google mape sa pravim linijama i današnjom gužvom. Lokacije su približne, pa proveri adresu u oglasu.",noPay:"Nije navedena",none:"Nema",
  cBoth:(c,p)=>`oko ${c} kolima, ${p} autobusom i vozom`,
  hrsEve:"Večernja smena (rad od kuće)",hrsAssumed:e=>`Nije navedeno; pretpostavka kraj u ${e}`,
  homeAt:t=>`Kući oko ${t}`,lateBy:m=>`${m} min posle njenog roka`,
@@ -560,7 +561,8 @@ function pick(id){sel=id;const j=J[id];
 
 // ---- list ----
 function renderList(){
-  const L=J.filter(shown).sort(sortBy=="fit"?(a,b)=>b.rating-a.rating:sortBy=="time"?(a,b)=>T(a)-T(b)||b.rating-a.rating:(a,b)=>pd(a.close)-pd(b.close)||b.rating-a.rating);
+  const todoFirst=(a,b)=>(stKind(b)=="todo")-(stKind(a)=="todo");
+  const L=J.filter(shown).sort((a,b)=>todoFirst(a,b)||(sortBy=="fit"?(a,b)=>b.rating-a.rating:sortBy=="time"?(a,b)=>T(a)-T(b)||b.rating-a.rating:(a,b)=>pd(a.close)-pd(b.close)||b.rating-a.rating)(a,b));
   const hid=J.filter(j=>(filter=="all"||j.area==filter)&&!passes(j)).length;
   $("hiddenNote").textContent=hid?t("hidden")(hid):"";$("showAll").textContent=t("showAll");$("showAll").style.display=hid?"":"none";
   $("list").innerHTML=L.map(j=>{const n=days(j),l=L_(j),late=lateMin(j);return `<li data-id="${j.id}" tabindex="0">
@@ -571,7 +573,7 @@ function renderList(){
 function renderFilters(){const F=[["all","fAll"],["remote","fRemote"],["pancevo","fPan"],["belgrade","fBg"]];
   $("filters").innerHTML=F.map(([k,l])=>`<button data-f="${k}" aria-pressed="${k==filter}">${esc(t(l))} (${J.filter(j=>(k=="all"||j.area==k)&&stOk(j)&&passes(j)).length})</button>`).join("")}
 function renderSectors(){const S=[["ngo"],["ind"],["corp"],["trade"],["serv"]];
-  $("sectors").innerHTML=S.map(([k])=>`<button data-s="${k}" aria-pressed="${sectors.has(k)}">${esc(t("sec")[k])} (${J.filter(j=>j.sector==k).length})</button>`).join("")}
+  $("sectors").innerHTML=S.map(([k])=>`<button data-s="${k}" aria-pressed="${sectors.has(k)}">${esc((matchMedia("(max-width:600px)").matches?t("secShort"):t("sec"))[k])} (${J.filter(j=>j.sector==k).length})</button>`).join("")}
 function renderKey(){$("key").innerHTML=t("key").map(([c,l])=>`<span><i style="background:var(--${c})"></i>${esc(l)}</span>`).join("")+
   `<span><i class="l" style="background:var(--car)"></i>${esc(t("keyCar"))}</span><span><i class="l" style="background:var(--bus)"></i>${esc(t("keyBus"))}</span><span>${esc(t("keyDash"))}</span>`}
 function applyLang(){if(map&&map.getLayer&&map.getLayer("clu-n")){map.setLayoutProperty("clu-n","text-field",["concat",["to-string",["get","point_count"]]," ",lang=="sr"?"oglasa":"jobs"]);map.setLayoutProperty("gen-lbl","text-field",lang=="sr"?"Oglasi bez adrese, raspoređeni oko centra":"Ads without an address, spread around the centre")}
