@@ -45,7 +45,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .bar{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:8px}
 .bar>span{font-size:13px;color:var(--grey)}
 .mapbox{position:relative;border:1px solid var(--line);background:var(--sea);overflow:hidden}
-#map{width:100%;height:min(72vh,680px)}
+#map{width:100%;height:min(72vh,680px);isolation:isolate;z-index:0;position:relative}
 #mapErr{position:absolute;inset:0;margin:0;display:grid;place-items:center;padding:20px;text-align:center;background:var(--sea);color:var(--grey)}#mapErr[hidden]{display:none}
 .mk{width:26px;height:26px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font:800 11px/1 Archivo,sans-serif;cursor:pointer;box-shadow:0 1px 4px #0004}.mk.big{width:34px;height:34px;font-size:13px}
 .hm{width:38px;height:38px;border-radius:50%;background:#fff;border:4px solid var(--red);display:grid;place-items:center;font-size:18px;cursor:pointer;position:relative}.hm b{position:absolute;top:-8px;right:-8px;background:var(--g1);color:#fff;border-radius:50%;width:20px;height:20px;font-size:12px;display:grid;place-items:center}
@@ -58,7 +58,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--grey);padding:10px 2px}
 .key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .key i.l{border-radius:0;height:4px;vertical-align:3px}
-#card{position:absolute;z-index:5;left:10px;bottom:10px;width:min(360px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;background:var(--bg);border:1px solid var(--ink);padding:14px 16px;display:none;box-shadow:0 6px 24px #0003}
+#card{position:absolute;z-index:1000;left:10px;bottom:10px;width:min(360px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;background:var(--bg);border:1px solid var(--ink);padding:14px 16px;display:none;box-shadow:0 6px 24px #0003}
 #card.on{display:block}
 #card h2{font-size:20px;margin-right:30px}
 #card .x{position:absolute;top:4px;right:4px;border:0;background:none;width:44px;height:44px;font-size:22px;cursor:pointer}
@@ -226,14 +226,14 @@ const J=[
 const TX={
 en:{title:n=>`Nina's job map: ${n} openings`,intro:"Pins show the fit score from the shortlist, from dark green (best) to grey. Hover over a pin or a row to see the route by car and by bus and train. Commute times are estimates for a weekday morning.",
  view:"View",vClose:"Pančevo to Belgrade",vWide:"Whole area",by:"Commute by",car:"Car",pt:"Bus and train",
- credit:"Base map: OpenFreeMap, © OpenStreetMap contributors. Municipality outlines (dashed): mapaSrbijeVektor by CRTA, CC BY-SA 4.0, fitted to coordinates by hand (accurate to about 1 to 2 km). Pin positions are approximate: most ads give a district at best.",
+ credit:"Base map: OpenFreeMap, © OpenStreetMap contributors. Road routes: FOSSGIS OSRM (routing.openstreetmap.de). Municipality outlines (dashed): mapaSrbijeVektor by CRTA, CC BY-SA 4.0, fitted to coordinates by hand (accurate to about 1 to 2 km). Pin positions are approximate: most ads give a district at best.",
  dayH:"Her working day",ends:"Work ends (if the ad doesn't say)",homeBy:"Must be home by",onlyTime:"Only jobs that get her home in time",noEve:"Hide evening shifts",minPay:"Minimum net pay (RSD a month)",keepNoPay:"Keep ads that don't state pay",
  openings:"Openings",sortBy:"Sort by",sFit:"Fit",sTime:"Commute",sDue:"Deadline",
  note:"How the commute is estimated: car trips to Belgrade go over Pančevački most at about 40 km/h door to door in morning traffic. Bus and train trips allow 12 minutes to reach Pančevo's main bus station, 30 minutes to Pančevački most, a 6 minute change, then Belgrade transport at about 18 km/h. Check the real route before an interview. Ratings and pay as of 18 Dec 2026.",
  fAll:"All",fRemote:"From home",fPan:"Pančevo",fBg:"Belgrade",
  stApply:"Apply",stHome:"From home",stIn45:m=>"Within 45 min "+(m=="car"?"by car":"by bus and train"),stSoon:"Closing in 3 days",stTime:"Home in time",
  fromHome:"from home",min:"min",h:"h",closed:"closed",today:"closes today",tomorrow:"closes tomorrow",left:n=>n+" days left",dShort:n=>n+" d",todayShort:"today",
- fit:"Fit",where:"Where",commute:"Commute",pay:"Pay",deadline:"Deadline",hours:"Hours",watch:"Watch",ad:"Open the ad",dirCar:"Directions by car",dirPt:"Directions by bus and train",dirNote:"Opens Google Maps with real routes and today's traffic. Pins are approximate, so check the address in the ad.",noPay:"Not in the ad",none:"None",
+ fit:"Fit",where:"Where",commute:"Commute",pay:"Pay",deadline:"Deadline",hours:"Hours",watch:"Watch",ad:"Open the ad",roadKm:k=>`Road distance by car: ${k} km (route from OpenStreetMap; the minutes are still estimates).`,dirCar:"Directions by car",dirPt:"Directions by bus and train",dirNote:"Opens Google Maps with real routes and today's traffic. Pins are approximate, so check the address in the ad.",noPay:"Not in the ad",none:"None",
  cBoth:(c,p)=>`about ${c} by car, ${p} by bus and train`,
  hrsEve:"Evening shift (works from home)",hrsAssumed:e=>`Not in the ad; assumed to end ${e}`,
  homeAt:t=>`Home at about ${t}`,lateBy:m=>`${m} min after her limit`,
@@ -253,14 +253,14 @@ en:{title:n=>`Nina's job map: ${n} openings`,intro:"Pins show the fit score from
  verdict:{"Apply":"Apply","Quick apply":"Quick apply","Try":"Try"}},
 sr:{title:n=>`Ninina mapa poslova: ${n} oglasa`,intro:"Pinovi pokazuju ocenu uklapanja, od tamnozelene (najbolje) do sive. Pređi preko pina ili reda da vidiš put kolima i autobusom ili vozom. Vreme putovanja je procena za radni dan ujutru.",
  view:"Prikaz",vClose:"Pančevo do Beograda",vWide:"Cela oblast",by:"Putovanje",car:"Kolima",pt:"Autobusom i vozom",
- credit:"Osnovna mapa: OpenFreeMap, © saradnici OpenStreetMap. Granice opština (isprekidano): mapaSrbijeVektor (CRTA), CC BY-SA 4.0, ručno uklopljene sa koordinatama (tačnost oko 1 do 2 km). Lokacije su približne: većina oglasa navodi najviše deo grada.",
+ credit:"Osnovna mapa: OpenFreeMap, © saradnici OpenStreetMap. Rute: FOSSGIS OSRM (routing.openstreetmap.de). Granice opština (isprekidano): mapaSrbijeVektor (CRTA), CC BY-SA 4.0, ručno uklopljene sa koordinatama (tačnost oko 1 do 2 km). Lokacije su približne: većina oglasa navodi najviše deo grada.",
  dayH:"Njen radni dan",ends:"Kraj radnog vremena (ako oglas ne kaže)",homeBy:"Mora da bude kući do",onlyTime:"Samo poslovi sa kojih stiže kući na vreme",noEve:"Sakrij večernje smene",minPay:"Najmanja neto plata (RSD mesečno)",keepNoPay:"Zadrži oglase bez navedene plate",
  openings:"Oglasi",sortBy:"Poređaj po",sFit:"Uklapanju",sTime:"Putovanju",sDue:"Roku",
  note:"Kako je procenjeno putovanje: kolima do Beograda preko Pančevačkog mosta, prosečno oko 40 km/h od vrata do vrata u jutarnjoj gužvi. Autobusom i vozom: 12 minuta do glavne autobuske stanice u Pančevu, 30 minuta do Pančevačkog mosta, 6 minuta presedanje, pa gradski prevoz oko 18 km/h. Proveri pravu liniju pre razgovora. Ocene i plate važe na dan 18. 12. 2026.",
  fAll:"Svi",fRemote:"Od kuće",fPan:"Pančevo",fBg:"Beograd",
  stApply:"Prijavi se",stHome:"Od kuće",stIn45:m=>"Do 45 min "+(m=="car"?"kolima":"autobusom i vozom"),stSoon:"Rok za 3 dana",stTime:"Stiže kući na vreme",
  fromHome:"od kuće",min:"min",h:"h",closed:"zatvoren",today:"rok danas",tomorrow:"rok sutra",left:n=>"još "+n+" dana",dShort:n=>n+" d",todayShort:"danas",
- fit:"Uklapanje",where:"Gde",commute:"Putovanje",pay:"Plata",deadline:"Rok",hours:"Radno vreme",watch:"Pazi",ad:"Otvori oglas",dirCar:"Put kolima",dirPt:"Put autobusom i vozom",dirNote:"Otvara Google mape sa pravim linijama i današnjom gužvom. Lokacije su približne, pa proveri adresu u oglasu.",noPay:"Nije navedena",none:"Nema",
+ fit:"Uklapanje",where:"Gde",commute:"Putovanje",pay:"Plata",deadline:"Rok",hours:"Radno vreme",watch:"Pazi",ad:"Otvori oglas",roadKm:k=>`Dužina puta kolima: ${k} km (ruta iz OpenStreetMap-a; minuti su i dalje procena).`,dirCar:"Put kolima",dirPt:"Put autobusom i vozom",dirNote:"Otvara Google mape sa pravim linijama i današnjom gužvom. Lokacije su približne, pa proveri adresu u oglasu.",noPay:"Nije navedena",none:"Nema",
  cBoth:(c,p)=>`oko ${c} kolima, ${p} autobusom i vozom`,
  hrsEve:"Večernja smena (rad od kuće)",hrsAssumed:e=>`Nije navedeno; pretpostavka kraj u ${e}`,
  homeAt:t=>`Kući oko ${t}`,lateBy:m=>`${m} min posle njenog roka`,
@@ -354,17 +354,38 @@ const colr=r=>r>=80?"#12824a":r>=70?"#4caf5a":r>=60?"#f0c419":"#b4b4b4";
 const txt=r=>r>=70?"#fff":"#111";
 const ll=p=>[p[1],p[0]];
 let map=null,markers=[],legMarkers=[];
+// real road geometry from the FOSSGIS OSRM servers (OpenStreetMap), cached in the browser
+const RC={};try{Object.assign(RC,JSON.parse(localStorage.getItem("ninaRoutes")||"{}"))}catch(e){}
+const pending={};
+function osrm(profile,a,b){const key=profile+":"+a.join(",")+">"+b.join(",");
+  if(RC[key])return Promise.resolve(RC[key]);if(pending[key])return pending[key];
+  const url=`https://routing.openstreetmap.de/routed-${profile}/route/v1/driving/${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`;
+  return pending[key]=fetch(url).then(r=>r.json()).then(d=>{const r=d.routes&&d.routes[0];if(!r)throw 0;
+    const v={c:r.geometry.coordinates.map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)]),km:+(r.distance/1000).toFixed(1),min:Math.round(r.duration/60)};
+    RC[key]=v;try{localStorage.setItem("ninaRoutes",JSON.stringify(RC))}catch(e){}return v}).catch(()=>null).finally(()=>{delete pending[key]})}
+function legEnds(j){ // [profile, from, to] per leg, matching legs()
+  if(j.area=="pancevo")return {car:[["car",HOME,j.pos]],pt:[["foot",HOME,PAN_AS],["car",PAN_AS,j.pos]]};
+  return {car:[["car",HOME,BRIDGE],["car",BRIDGE,j.pos]],pt:[["foot",HOME,PAN_AS],["car",PAN_AS,BRIDGE],["car",BRIDGE,j.pos]]}}
+const ROADGEO={};
+function loadRoads(j){if(!j||j.remote||ROADGEO[j.id])return;const E=legEnds(j);
+  const all=[...E.car,...E.pt];Promise.all(all.map(([p,a,b])=>osrm(p,a,b))).then(res=>{
+    if(res.some(x=>!x))return;ROADGEO[j.id]={car:res.slice(0,E.car.length),pt:res.slice(E.car.length)};
+    const cur=hov!==null?hov:sel;if(cur===j.id){drawRoute();if(cardState&&cardState[1]===j)card(...cardState)}})}
+
 function setView(v){document.querySelectorAll("#views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==v));
   if(!map)return;const [la0,la1,lo0,lo1]=VIEWS[v];map.fitBounds([[lo0,la0],[lo1,la1]],{padding:20,duration:600})}
 function muniFC(){return {type:"FeatureCollection",features:GEO.m.map(m=>({type:"Feature",properties:{n:m.n,bg:m.bg?1:0,pan:m.n=="Pančevo"?1:0},geometry:{type:"MultiPolygon",coordinates:m.r.map(r=>[r])}}))}}
 function routeFC(){const rj=hov!==null?J[hov]:typeof sel==="number"?J[sel]:null;const LG=rj&&legs(rj);const f=[];
-  if(LG)for(const md of ["car","pt"])for(const g of LG[md])f.push({type:"Feature",properties:{k:md=="car"?"car":g.k,on:md==mode?1:0},geometry:{type:"LineString",coordinates:g.p.map(ll)}});
+  const RG=rj&&ROADGEO[rj.id];if(rj)loadRoads(rj);
+  if(LG)for(const md of ["car","pt"])LG[md].forEach((g,i)=>f.push({type:"Feature",properties:{k:md=="car"?"car":g.k,on:md==mode?1:0},geometry:{type:"LineString",coordinates:RG?RG[md][i].c:g.p.map(ll)}}));
   return {type:"FeatureCollection",features:f}}
 function drawRoute(){if(!map||!map.getSource("route"))return;map.getSource("route").setData(routeFC());
   legMarkers.forEach(m=>m.remove());legMarkers=[];
   const rj=hov!==null?J[hov]:typeof sel==="number"?J[sel]:null;const LG=rj&&legs(rj);if(!LG)return;
-  for(const g of LG[mode])if(g.m>=4){const el=document.createElement("div");el.className="lg"+(mode=="pt"?" pt":"");el.textContent=g.m+" "+t("min");
-    legMarkers.push(new maplibregl.Marker({element:el}).setLngLat(ll(g.p[Math.floor(g.p.length/2)])).addTo(map))}}
+  const RG=ROADGEO[rj.id];
+  LG[mode].forEach((g,i)=>{if(g.m<4)return;const el=document.createElement("div");el.className="lg"+(mode=="pt"?" pt":"");el.textContent=g.m+" "+t("min");
+    const c=RG?RG[mode][i].c[Math.floor(RG[mode][i].c.length/2)]:ll(g.p[Math.floor(g.p.length/2)]);
+    legMarkers.push(new maplibregl.Marker({element:el}).setLngLat(c).addTo(map))})}
 function drawMarkers(){if(!map)return;markers.forEach(m=>m.remove());markers=[];
   const add=(el,pos,z)=>{const m=new maplibregl.Marker({element:el}).setLngLat(ll(pos)).addTo(map);if(z)el.style.zIndex=z;markers.push(m);return m};
   const gen=J.filter(j=>j.generic&&shown(j));
@@ -398,7 +419,9 @@ function initMap(){
 // ---- cards ----
 const jobLine=j=>`<div class="mini" data-id="${j.id}"><b>${j.rating}</b>${esc(j.role)}, ${esc(j.emp)} · ${esc(fmtMin(T(j)))} · ${esc(fmtDate(j.close))}</div>`;
 function routeHtml(j){const L=legs(j);if(!L)return "";const row=g=>`<li><b>${g.m} ${esc(t("min"))}</b> ${esc(t(g.t))}</li>`;
-  return `<div class="route"><h3>${esc(t("byCar")(fmtMin(j.car)))}</h3><ul>${L.car.map(row).join("")}</ul><p class="park"><b>${esc(t("parking"))}:</b> ${esc(parking(j))}</p>
+  const RG=ROADGEO[j.id];if(!RG)loadRoads(j);
+  const km=RG?RG.car.reduce((s,x)=>s+x.km,0).toFixed(1):null;
+  return `<div class="route">${km?`<p class="park">${esc(t("roadKm")(km))}</p>`:""}<h3>${esc(t("byCar")(fmtMin(j.car)))}</h3><ul>${L.car.map(row).join("")}</ul><p class="park"><b>${esc(t("parking"))}:</b> ${esc(parking(j))}</p>
   <h3>${esc(t("byPt")(fmtMin(j.pt)))}</h3><ul>${L.pt.map(row).join("")}</ul></div>`}
 function gmaps(j,m){const o=HOME[0]+","+HOME[1];const d=j.generic?"Terazije, Beograd":j.pos[0]+","+j.pos[1];
   return "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(o)+"&destination="+encodeURIComponent(d)+"&travelmode="+m}
