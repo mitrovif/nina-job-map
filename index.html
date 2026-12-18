@@ -325,7 +325,7 @@ en:{title:n=>`Nina's job map: ${n} openings`,intro:"Pins show the fit score from
  fAll:"All",fRemote:"From home",fPan:"Pančevo",fBg:"Belgrade",
  stApply:"Applied",stTodo:"Still to do",stSkip:"Not applied",jump:"See the list of jobs",showAll:"Show all",stHome:"From home",stIn45:m=>"Within 45 min "+(m=="car"?"by car":"by bus and train"),stSoon:"Closing in 3 days",stTime:"Home in time",
  fromHome:"from home",min:"min",h:"h",closed:"closed",today:"closes today",tomorrow:"closes tomorrow",left:n=>n+" days left",dShort:n=>n+" d",todayShort:"today",
- fit:"Fit",where:"Where",commute:"Commute",pay:"Pay",deadline:"Deadline",hours:"Hours",watch:"Watch",ad:"Open the ad",newTag:"New",appliedTag:"Applied",skipTag:"Not applied",todoTag:"To do",openTag:"Open",stAllA:"Applied and not",stYes:"Applied",stNo:"Not applied yet",sector:"Sector",sec:{ngo:"NGO and international",ind:"Oil, energy and industry",corp:"Corporate and finance",trade:"Trade and logistics",serv:"Gym, food and services"},noAddr:"No address in the ad; the pin is only placed near the centre.",roadKm:k=>`Road distance by car: ${k} km (route from OpenStreetMap; the minutes are still estimates).`,dirCar:"Directions by car",dirPt:"Directions by bus and train",dirNote:"Opens Google Maps with real routes and today's traffic. Pins are approximate, so check the address in the ad.",noPay:"Not in the ad",none:"None",
+ fit:"Fit",where:"Where",commute:"Commute",pay:"Pay",deadline:"Deadline",hours:"Hours",watch:"Watch",ad:"Open the ad",newTag:"New",appliedTag:"Applied",skipTag:"Not applied",todoTag:"To do",openTag:"Open",stAllA:"Everything",stYes:"Applied",stNo:"Not applied yet",sector:"Sector",sec:{ngo:"NGO and international",ind:"Oil, energy and industry",corp:"Corporate and finance",trade:"Trade and logistics",serv:"Gym, food and services"},noAddr:"No address in the ad; the pin is only placed near the centre.",roadKm:k=>`Road distance by car: ${k} km (route from OpenStreetMap; the minutes are still estimates).`,dirCar:"Directions by car",dirPt:"Directions by bus and train",dirNote:"Opens Google Maps with real routes and today's traffic. Pins are approximate, so check the address in the ad.",noPay:"Not in the ad",none:"None",
  cBoth:(c,p)=>`about ${c} by car, ${p} by bus and train`,
  hrsEve:"Evening shift (works from home)",hrsAssumed:e=>`Not in the ad; assumed to end ${e}`,
  homeAt:t=>`Home at about ${t}`,lateBy:m=>`${m} min after her limit`,
@@ -430,7 +430,8 @@ function passes(j){
   if(S.onlyTime&&lateMin(j)>0)return false;
   const mp=+S.minPay||0;if(mp>0){if(j.payMin==null){if(!S.keepNoPay)return false}else if(j.payMin<mp)return false}
   return true}
-const stOk=j=>ast=="all"||(ast=="yes")==isApp(j);
+const stKind=j=>isApp(j)?"yes":(stOf(j)?stOf(j)[0]:"open");
+const stOk=j=>ast=="all"||stKind(j)==ast;
 const shown=j=>(filter=="all"||j.area==filter)&&stOk(j)&&passes(j);
 document.querySelector(".day").addEventListener("input",e=>{const el=e.target;S[el.id]=el.type=="checkbox"?el.checked:el.value;
   try{localStorage.setItem("ninaMapSettings",JSON.stringify(S))}catch(_){}
@@ -579,8 +580,8 @@ document.documentElement.lang=lang=="sr"?"sr-Latn":"en";
   $("h1").textContent=t("title")(J.length);document.title=lang=="sr"?"Ninina mapa poslova":"Nina's job map";
   document.querySelectorAll("#langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==lang));
   renderKey();refresh();if(cardState)card(...cardState)}
-function renderStatus(){const F=[["all","stAllA"],["yes","stYes"],["no","stNo"]];
-  $("stfilter").innerHTML=F.map(([k,l])=>`<button data-a="${k}" aria-pressed="${k==ast}">${esc(t(l))} (${J.filter(j=>(k=="all"||(k=="yes")==isApp(j))&&(filter=="all"||j.area==filter)&&passes(j)).length})</button>`).join("")}
+function renderStatus(){const F=[["all","stAllA"],["yes","stYes"],["todo","todoTag"],["skip","skipTag"]];
+  $("stfilter").innerHTML=F.map(([k,l])=>`<button data-a="${k}" aria-pressed="${k==ast}">${esc(t(l))} (${J.filter(j=>(k=="all"||stKind(j)==k)&&(filter=="all"||j.area==filter)&&passes(j)).length})</button>`).join("")}
 function refresh(){renderStatus();renderSectors();stats();renderFilters();renderList();draw()}
 const seg=(id,attr,fn)=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   $(id).querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));fn(b.dataset[attr])});
