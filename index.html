@@ -28,9 +28,28 @@ header p{margin:8px 0 0;color:var(--grey);max-width:78ch}
 .stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:14px}
 .stats div{font-size:13px;color:var(--grey)}
 .stats b{display:block;font-size:30px;font-stretch:112%;font-weight:800;color:var(--ink);line-height:1.1}
-.seg{display:flex;flex-wrap:wrap}
-.seg button{border:1px solid var(--ink);background:var(--bg);padding:8px 12px;min-height:44px;cursor:pointer;font-size:14px;margin:0 -1px -1px 0}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--bg);padding:7px 14px;min-height:40px;cursor:pointer;font-size:14px;border-radius:999px;transition:background .15s,border-color .15s}
+.seg button:hover{border-color:var(--grey)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#langs{gap:0}#langs button{border-radius:0;min-height:36px;padding:4px 12px}
+.card{border:1px solid var(--line);border-radius:14px;padding:12px 14px 14px;margin-bottom:12px;background:var(--bg)}
+.cardh{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);margin-bottom:8px}
+.sub{font-size:12px;color:var(--grey);margin:12px 0 6px}
+.sub:first-of-type{margin-top:0}
+.seg.toggle{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--land)}
+.seg.toggle button{border:0;min-height:34px;padding:5px 14px;background:transparent}
+.seg.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#stfilter button[data-a=yes][aria-pressed=true]{background:#1565c0;border-color:#1565c0;color:#fff}
+#stfilter button[data-a=todo][aria-pressed=true]{background:#ef6c00;border-color:#ef6c00;color:#fff}
+#stfilter button[data-a=skip][aria-pressed=true]{background:#757575;border-color:#757575;color:#fff}
+#stfilter button::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:0;background:var(--grey)}
+#stfilter button[data-a=all]::before{display:none}
+#stfilter button[data-a=yes]::before{background:#1565c0}#stfilter button[data-a=todo]::before{background:#ef6c00}#stfilter button[data-a=skip]::before{background:#9e9e9e}
+#stfilter button[aria-pressed=true]::before{background:#fff}
+.keycard{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.keyrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.keyrow .cardh{margin:0}
 button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 </style>
 <header>
@@ -56,7 +75,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 @media(max-width:600px){#map{height:62vh}}
 .zoom{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:4px}
 .zoom button{width:44px;height:44px;border:1px solid var(--ink);background:var(--bg);font-size:22px;cursor:pointer}
-.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--grey);padding:10px 2px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--grey);padding:4px 0 0}
 .key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .key i.l{border-radius:0;height:4px;vertical-align:3px}
 #card{position:absolute;z-index:1000;left:10px;bottom:10px;width:min(360px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;background:var(--bg);border:1px solid var(--ink);padding:14px 16px;display:none;box-shadow:0 6px 24px #0003}
@@ -74,23 +93,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 </style>
 <div class="wrap">
 <section>
-<div class="bar">
-<span data-t="view"></span>
+<div class="card"><div class="cardh" data-t="view"></div>
 <div class="seg" id="views"><button data-v="close" aria-pressed="true" data-t="vClose"></button><button data-v="pan" aria-pressed="false">Pančevo</button><button data-v="wide" aria-pressed="false" data-t="vWide"></button></div>
-<span data-t="by"></span>
-<div class="seg" id="modes"><button data-m="car" aria-pressed="true" data-t="car"></button><button data-m="pt" aria-pressed="false" data-t="pt"></button></div>
 </div>
 <div class="mapbox">
 <div id="map" role="region" aria-label="Map"></div><p id="mapErr" hidden></p>
 <div id="card" role="dialog" aria-live="polite"><button class="x" id="cardX" aria-label="Close">×</button><div id="cardBody"></div></div>
 </div>
-<div class="key" id="key"></div>
+<div class="card keycard"><div class="keyrow"><div class="cardh" data-t="by"></div><div class="seg toggle" id="modes"><button data-m="car" aria-pressed="true" data-t="car"></button><button data-m="pt" aria-pressed="false" data-t="pt"></button></div></div><div class="key" id="key"></div></div>
 <details class="about"><summary data-t="aboutH"></summary><p class="credit" data-t="credit"></p></details>
 </section>
 
 <style>
 .side h2{font-size:24px;margin-bottom:10px}
-.day{border:2px solid var(--ink);padding:12px;margin:16px 0 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.day{border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
 .day h3{grid-column:1/-1;margin:0;font-size:16px}
 .day label{font-size:13px;color:var(--grey);display:flex;flex-direction:column;gap:2px}
 .day input[type=time],.day input[type=number]{font-size:16px;padding:8px;border:1px solid var(--grey);background:var(--bg);min-height:44px;width:100%}
@@ -118,10 +134,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 <section class="side">
 
 <h2 data-t="openings"></h2>
-<div class="bar"><div class="seg" id="stfilter"></div></div>
-<div class="bar"><div class="seg" id="filters"></div></div>
-<div class="bar"><span data-t="sector"></span><div class="seg" id="sectors"></div></div>
-<div class="bar"><span data-t="sortBy"></span><div class="seg" id="sorts"><button data-s="fit" aria-pressed="true" data-t="sFit"></button><button data-s="time" aria-pressed="false" data-t="sTime"></button><button data-s="due" aria-pressed="false" data-t="sDue"></button></div></div>
+<div class="card"><div class="cardh" data-t="statusH"></div><div class="seg" id="stfilter"></div></div>
+<div class="card"><div class="cardh" data-t="filterH"></div><div class="sub" data-t="whereH"></div><div class="seg" id="filters"></div><div class="sub" data-t="sector"></div><div class="seg" id="sectors"></div><div class="sub" data-t="sortBy"></div><div class="seg toggle" id="sorts"><button data-s="fit" aria-pressed="true" data-t="sFit"></button><button data-s="time" aria-pressed="false" data-t="sTime"></button><button data-s="due" aria-pressed="false" data-t="sDue"></button></div></div>
 <p class="hidden"><span id="hiddenNote"></span> <button type="button" id="showAll" class="linkbtn"></button></p>
 <ul id="list"></ul>
 <div class="day">
@@ -319,7 +333,7 @@ const J=[
 
 const TX={
 en:{title:n=>`Nina's job map: ${n} jobs`,intro:"Every job we looked at, where it is and how long the trip from home takes. In the list, blue means the application is sent, orange means you still have a step to do, and grey means we left it out, with the reason. Pin colour shows how well the job fits you. Tap a pin or a job to see the route.",
- view:"View",vClose:"Pančevo to Belgrade",vWide:"Whole area",by:"Commute by",car:"Car",pt:"Bus and train",
+ view:"Map area",statusH:"Application status",filterH:"Filter and sort",whereH:"Where",vClose:"Pančevo to Belgrade",vWide:"Whole area",by:"Routes and times by",car:"Car",pt:"Bus and train",
  credit:"Base map: OpenFreeMap, © OpenStreetMap contributors. Road routes: FOSSGIS OSRM (routing.openstreetmap.de). Municipality outlines (dashed): mapaSrbijeVektor by CRTA, CC BY-SA 4.0, fitted to coordinates by hand (accurate to about 1 to 2 km). Pin positions are approximate: most ads give a district at best.",
  dayH:"Your working day",ends:"Work ends (if the ad doesn't say)",homeBy:"Home by",onlyTime:"Only jobs that get you home in time",noEve:"Hide evening shifts",minPay:"Minimum net pay (RSD a month)",keepNoPay:"Keep ads that don't state pay",
  openings:"Jobs",sortBy:"Sort by",sFit:"Fit",sTime:"Commute",sDue:"Deadline",
@@ -346,7 +360,7 @@ en:{title:n=>`Nina's job map: ${n} jobs`,intro:"Every job we looked at, where it
  key:[["g1","80 and up: strong fit"],["g2","70 to 79: strong fit"],["y","60 to 69: good fit"],["gr","Under 60: long shot"]],keyCar:"Car",keyBus:"Bus or train, then city transport (dotted)",keyDash:"Numbered circles group nearby jobs: click one to zoom in. Black-ringed pins: ads with no address",keyRoad:"Main roads (motorways and state roads only)",
  verdict:{"Apply":"Strong fit","Quick apply":"Good fit","Try":"Long shot"}},
 sr:{title:n=>`Ninina mapa: ${n} poslova`,intro:"Svi poslovi koje smo pregledali, gde su i koliko traje put od kuće. U listi plavo znači da je prijava poslata, narandžasto da imaš još jedan korak, a sivo da smo ga preskočili, uz razlog. Boja pina pokazuje koliko ti posao odgovara. Dodirni pin ili posao da vidiš put.",
- view:"Prikaz",vClose:"Pančevo do Beograda",vWide:"Cela oblast",by:"Putovanje",car:"Kolima",pt:"Autobusom i vozom",
+ view:"Deo mape",statusH:"Status prijave",filterH:"Filteri i redosled",whereH:"Gde",vClose:"Pančevo do Beograda",vWide:"Cela oblast",by:"Rute i vreme",car:"Kolima",pt:"Autobusom i vozom",
  credit:"Osnovna mapa: OpenFreeMap, © saradnici OpenStreetMap. Rute: FOSSGIS OSRM (routing.openstreetmap.de). Granice opština (isprekidano): mapaSrbijeVektor (CRTA), CC BY-SA 4.0, ručno uklopljene sa koordinatama (tačnost oko 1 do 2 km). Lokacije su približne: većina oglasa navodi najviše deo grada.",
  dayH:"Tvoj radni dan",ends:"Kraj radnog vremena (ako oglas ne kaže)",homeBy:"Moraš da budeš kući do",onlyTime:"Samo poslovi sa kojih stižeš kući na vreme",noEve:"Sakrij večernje smene",minPay:"Najmanja neto plata (RSD mesečno)",keepNoPay:"Zadrži oglase bez navedene plate",
  openings:"Poslovi",sortBy:"Poređaj po",sFit:"Uklapanju",sTime:"Putovanju",sDue:"Roku",
