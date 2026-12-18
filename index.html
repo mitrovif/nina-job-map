@@ -104,6 +104,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .t{font-weight:600;line-height:1.25}.e{font-size:14px;color:var(--grey)}
 .d{font-size:13px;text-align:end;white-space:nowrap}.d b{display:block;font-weight:600;font-size:15px}
 .soon{color:var(--red)}
+.apptag{font-size:11px;font-weight:700;background:#1565c0;color:#fff;padding:1px 6px;border-radius:8px;vertical-align:2px}
 .newtag{font-size:11px;font-weight:700;background:var(--red);color:#fff;padding:1px 6px;border-radius:8px;vertical-align:2px}
 .hidden{font-size:13px;color:var(--grey);margin:8px 0}
 .note{font-size:13px;color:var(--grey);margin-top:10px}
@@ -187,6 +188,8 @@ const SR=[
 ];
 const SECT=["corp", "ind", "corp", "ind", "corp", "trade", "trade", "trade", "trade", "serv", "ind", "corp", "ind", "corp", "trade", "corp", "trade", "serv", "trade", "corp", "serv", "trade", "trade", "ngo", "corp", "corp", "corp", "ngo", "ngo", "trade", "trade", "ind", "trade", "corp", "ind", "trade", "trade", "ngo", "corp", "ind", "corp", "trade", "corp", "ind", "ind", "trade", "trade", "corp", "corp"];
 const NEWFROM=41;
+const APPLIED=new Set(["769716", "769905", "770465", "771120", "768217", "770832", "770812", "770547", "771174", "769243", "768907", "769818", "768778", "770849", "770546", "770929", "770478", "770179", "771610", "771929", "771127"]);
+const isApp=j=>APPLIED.has(String(j.url).replace(/\/+$/,'').split('/').pop());
 const HOME=PUBLIC?[44.871,20.643]:[44.884,20.668], BRIDGE=[44.823,20.488], TERAZIJE=[44.8135,20.4605];
 const HOMELBL=PUBLIC?{en:"Home, Pančevo",sr:"Kuća, Pančevo"}:{en:"Home, K3",sr:"Kuća, K3"};
 const J=[
@@ -252,7 +255,7 @@ en:{title:n=>`Nina's job map: ${n} openings`,intro:"Pins show the fit score from
  fAll:"All",fRemote:"From home",fPan:"Pančevo",fBg:"Belgrade",
  stApply:"Apply",stHome:"From home",stIn45:m=>"Within 45 min "+(m=="car"?"by car":"by bus and train"),stSoon:"Closing in 3 days",stTime:"Home in time",
  fromHome:"from home",min:"min",h:"h",closed:"closed",today:"closes today",tomorrow:"closes tomorrow",left:n=>n+" days left",dShort:n=>n+" d",todayShort:"today",
- fit:"Fit",where:"Where",commute:"Commute",pay:"Pay",deadline:"Deadline",hours:"Hours",watch:"Watch",ad:"Open the ad",newTag:"New",sector:"Sector",sec:{ngo:"NGO and international",ind:"Oil, energy and industry",corp:"Corporate and finance",trade:"Trade and logistics",serv:"Gym, food and services"},noAddr:"No address in the ad; the pin is only placed near the centre.",roadKm:k=>`Road distance by car: ${k} km (route from OpenStreetMap; the minutes are still estimates).`,dirCar:"Directions by car",dirPt:"Directions by bus and train",dirNote:"Opens Google Maps with real routes and today's traffic. Pins are approximate, so check the address in the ad.",noPay:"Not in the ad",none:"None",
+ fit:"Fit",where:"Where",commute:"Commute",pay:"Pay",deadline:"Deadline",hours:"Hours",watch:"Watch",ad:"Open the ad",newTag:"New",appliedTag:"Applied",sector:"Sector",sec:{ngo:"NGO and international",ind:"Oil, energy and industry",corp:"Corporate and finance",trade:"Trade and logistics",serv:"Gym, food and services"},noAddr:"No address in the ad; the pin is only placed near the centre.",roadKm:k=>`Road distance by car: ${k} km (route from OpenStreetMap; the minutes are still estimates).`,dirCar:"Directions by car",dirPt:"Directions by bus and train",dirNote:"Opens Google Maps with real routes and today's traffic. Pins are approximate, so check the address in the ad.",noPay:"Not in the ad",none:"None",
  cBoth:(c,p)=>`about ${c} by car, ${p} by bus and train`,
  hrsEve:"Evening shift (works from home)",hrsAssumed:e=>`Not in the ad; assumed to end ${e}`,
  homeAt:t=>`Home at about ${t}`,lateBy:m=>`${m} min after her limit`,
@@ -279,7 +282,7 @@ sr:{title:n=>`Ninina mapa poslova: ${n} oglasa`,intro:"Pinovi pokazuju ocenu ukl
  fAll:"Svi",fRemote:"Od kuće",fPan:"Pančevo",fBg:"Beograd",
  stApply:"Prijavi se",stHome:"Od kuće",stIn45:m=>"Do 45 min "+(m=="car"?"kolima":"autobusom i vozom"),stSoon:"Rok za 3 dana",stTime:"Stiže kući na vreme",
  fromHome:"od kuće",min:"min",h:"h",closed:"zatvoren",today:"rok danas",tomorrow:"rok sutra",left:n=>"još "+n+" dana",dShort:n=>n+" d",todayShort:"danas",
- fit:"Uklapanje",where:"Gde",commute:"Putovanje",pay:"Plata",deadline:"Rok",hours:"Radno vreme",watch:"Pazi",ad:"Otvori oglas",newTag:"Novo",sector:"Sektor",sec:{ngo:"NVO i međunarodne",ind:"Nafta, energetika i industrija",corp:"Korporativno i finansije",trade:"Trgovina i logistika",serv:"Teretane, hrana i usluge"},noAddr:"Oglas nema adresu; pin je samo smešten blizu centra.",roadKm:k=>`Dužina puta kolima: ${k} km (ruta iz OpenStreetMap-a; minuti su i dalje procena).`,dirCar:"Put kolima",dirPt:"Put autobusom i vozom",dirNote:"Otvara Google mape sa pravim linijama i današnjom gužvom. Lokacije su približne, pa proveri adresu u oglasu.",noPay:"Nije navedena",none:"Nema",
+ fit:"Uklapanje",where:"Gde",commute:"Putovanje",pay:"Plata",deadline:"Rok",hours:"Radno vreme",watch:"Pazi",ad:"Otvori oglas",newTag:"Novo",appliedTag:"Prijavljeno",sector:"Sektor",sec:{ngo:"NVO i međunarodne",ind:"Nafta, energetika i industrija",corp:"Korporativno i finansije",trade:"Trgovina i logistika",serv:"Teretane, hrana i usluge"},noAddr:"Oglas nema adresu; pin je samo smešten blizu centra.",roadKm:k=>`Dužina puta kolima: ${k} km (ruta iz OpenStreetMap-a; minuti su i dalje procena).`,dirCar:"Put kolima",dirPt:"Put autobusom i vozom",dirNote:"Otvara Google mape sa pravim linijama i današnjom gužvom. Lokacije su približne, pa proveri adresu u oglasu.",noPay:"Nije navedena",none:"Nema",
  cBoth:(c,p)=>`oko ${c} kolima, ${p} autobusom i vozom`,
  hrsEve:"Večernja smena (rad od kuće)",hrsAssumed:e=>`Nije navedeno; pretpostavka kraj u ${e}`,
  homeAt:t=>`Kući oko ${t}`,lateBy:m=>`${m} min posle njenog roka`,
@@ -409,7 +412,7 @@ function drawRoute(){if(!map||!map.getSource("route"))return;map.getSource("rout
     legMarkers.push(new maplibregl.Marker({element:el}).setLngLat(c).addTo(map))})}
 function genPos(j){const g=J.filter(x=>x.generic);const i=g.indexOf(j),n=g.length,a=2*Math.PI*i/n;return [TERAZIJE[0]+0.0075*Math.sin(a),TERAZIJE[1]+0.0105*Math.cos(a)]}
 function jobsFC(){return {type:"FeatureCollection",features:J.filter(j=>shown(j)&&!j.remote).map(j=>({type:"Feature",id:j.id,
-  properties:{id:j.id,r:j.rating,gen:j.generic?1:0,col:colr(j.rating),tc:txt(j.rating),hot:(j.id===sel||j.id===hov)?1:0},
+  properties:{id:j.id,app:isApp(j)?1:0,r:j.rating,gen:j.generic?1:0,col:colr(j.rating),tc:txt(j.rating),hot:(j.id===sel||j.id===hov)?1:0},
   geometry:{type:"Point",coordinates:ll(j.generic?genPos(j):j.pos)}}))}}
 let homeMk=null;
 function drawMarkers(){if(!map||!map.getSource("jobs"))return;map.getSource("jobs").setData(jobsFC());
@@ -422,7 +425,7 @@ function addJobLayers(){
   map.addLayer({id:"genring",type:"line",source:"genring",minzoom:12,paint:{"line-color":"#111","line-width":1.5,"line-dasharray":[2,2],"line-opacity":0.6}});
   map.addLayer({id:"clu",type:"circle",source:"jobs",filter:["has","point_count"],paint:{"circle-color":["step",["get","best"],"#b4b4b4",60,"#f0c419",70,"#4caf5a",80,"#12824a"],"circle-radius":["step",["get","point_count"],16,5,20,15,25],"circle-stroke-color":"#fff","circle-stroke-width":3}});
   map.addLayer({id:"clu-n",type:"symbol",source:"jobs",filter:["has","point_count"],layout:{"text-field":["concat",["to-string",["get","point_count"]]," ",lang=="sr"?"oglasa":"jobs"],"text-font":font,"text-size":11,"text-allow-overlap":true},paint:{"text-color":["step",["get","best"],"#111",70,"#fff"]}});
-  map.addLayer({id:"pts",type:"circle",source:"jobs",filter:["!",["has","point_count"]],paint:{"circle-color":["get","col"],"circle-radius":["case",["==",["get","hot"],1],17,13],"circle-stroke-color":["case",["==",["get","gen"],1],"#111","#fff"],"circle-stroke-width":2}});
+  map.addLayer({id:"pts",type:"circle",source:"jobs",filter:["!",["has","point_count"]],paint:{"circle-color":["get","col"],"circle-radius":["case",["==",["get","hot"],1],17,13],"circle-stroke-color":["case",["==",["get","app"],1],"#1565c0",["==",["get","gen"],1],"#111","#fff"],"circle-stroke-width":["case",["==",["get","app"],1],4,2]}});
   map.addLayer({id:"pts-n",type:"symbol",source:"jobs",filter:["!",["has","point_count"]],layout:{"text-field":["to-string",["get","r"]],"text-font":font,"text-size":11,"text-allow-overlap":true},paint:{"text-color":["get","tc"]}});
   map.addLayer({id:"gen-lbl",type:"symbol",source:"genring",minzoom:12,layout:{"symbol-placement":"line","text-field":lang=="sr"?"Oglasi bez adrese, raspoređeni oko centra":"Ads without an address, spread around the centre","text-font":["Noto Sans Regular"],"text-size":11},paint:{"text-color":"#111","text-halo-color":"#fff","text-halo-width":2}});
   map.on("click","clu",e=>{const f=e.features[0];e.preventDefault();map.getSource("jobs").getClusterExpansionZoom(f.properties.cluster_id).then(z=>map.easeTo({center:f.geometry.coordinates,zoom:Math.min(Math.max(z+1,map.getZoom()+1.5),16)}))});
@@ -466,7 +469,7 @@ function card(kind,j){cardState=[kind,j];const b=$("cardBody");
   else if(kind=="muni"){const near=J.filter(x=>!x.remote&&!x.generic&&x.muni==j).sort((a,b)=>b.rating-a.rating);b.innerHTML=`<h2>${esc(j)}</h2><p class="why">${esc(t("muniP")(near.length))}</p>`+near.map(jobLine).join("")}
   else{const n=days(j),l=L_(j),late=lateMin(j),ha=homeAt(j);
     const hrs=j.hours=="eve"?t("hrsEve"):j.hours?j.hours.replace("-"," – ".replace("–","to")):t("hrsAssumed")(S.ends);
-    b.innerHTML=`<h2>${esc(j.role)}</h2><div class="e">${esc(j.emp)}</div>
+    b.innerHTML=`<h2>${esc(j.role)}${isApp(j)?` <span class="apptag">✓ ${esc(t("appliedTag"))}</span>`:""}</h2><div class="e">${esc(j.emp)}</div>
     <dl class="meta"><dt>${esc(t("fit"))}</dt><dd><b>${j.rating}</b>, ${esc(t("verdict")[j.verdict])}</dd>
     <dt>${esc(t("sector"))}</dt><dd>${esc(t("sec")[j.sector])}</dd>
     <dt>${esc(t("where"))}</dt><dd>${esc(l.place)}${j.generic?`<br><span class="flag">${esc(t("noAddr"))}</span>`:""}</dd>
@@ -491,7 +494,7 @@ function renderList(){
   $("hiddenNote").textContent=hid?t("hidden")(hid):"";
   $("list").innerHTML=L.map(j=>{const n=days(j),l=L_(j),late=lateMin(j);return `<li data-id="${j.id}" tabindex="0">
    <div class="r"><span style="background:${colr(j.rating)};color:${txt(j.rating)}">${j.rating}</span><small>${esc(t("verdict")[j.verdict])}</small></div>
-   <div><div class="t">${esc(j.role)}${j.id>=NEWFROM?` <span class="newtag">${esc(t("newTag"))}</span>`:""}</div><div class="e">${esc(j.emp)} · ${esc(l.place)}${j.pay?" · "+esc(j.pay):""}</div></div>
+   <div><div class="t">${esc(j.role)}${j.id>=NEWFROM?` <span class="newtag">${esc(t("newTag"))}</span>`:""}${isApp(j)?` <span class="apptag">✓ ${esc(t("appliedTag"))}</span>`:""}</div><div class="e">${esc(j.emp)} · ${esc(l.place)}${j.pay?" · "+esc(j.pay):""}</div></div>
    <div class="d"><b class="${late?"late":""}">${esc(fmtMin(T(j)))}</b><span class="${n<=3?"soon":""}">${esc(fmtDate(j.close))}, ${esc(n<0?t("closed"):n===0?t("todayShort"):t("dShort")(n))}</span></div></li>`}).join("");
 }
 function renderFilters(){const F=[["all","fAll"],["remote","fRemote"],["pancevo","fPan"],["belgrade","fBg"]];
