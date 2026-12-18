@@ -122,6 +122,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 <h2 data-t="openings"></h2>
 <div class="bar"><span data-t="sector"></span><div class="seg" id="sectors"></div></div>
 <div class="bar"><div class="seg" id="filters"></div></div>
+<div class="bar"><div class="seg" id="stfilter"></div></div>
 <div class="bar"><span data-t="sortBy"></span><div class="seg" id="sorts"><button data-s="fit" aria-pressed="true" data-t="sFit"></button><button data-s="time" aria-pressed="false" data-t="sTime"></button><button data-s="due" aria-pressed="false" data-t="sDue"></button></div></div>
 <p class="hidden" id="hiddenNote"></p>
 <ul id="list"></ul>
@@ -184,10 +185,39 @@ const SR=[
 ["Zemun, Vojni put", "Rad sa kupcima, ponude i praćenje zahteva. Dovoljni su srednja škola i iskustvo sa kupcima.", "Dug put", null, null],
 ["Čukarica, Radnička 4", "Zakazivanje servisnih termina u Porsche salonu.", "Tekst oglasa je slika; uslovi nisu provereni", null, null],
 ["Od kuće", "Ažuriranje sadržaja sajtova velikih brendova, od kuće. Deset izvršilaca.", "Traže iskustvo sa CMS-om i Photoshopom; prva i druga smena", null, null],
-["Palilula, Dragoslava Srejovića", "Baza dobavljača, porudžbenice i planovi nabavke u Excelu.", "Traže 3 godine u nabavci; poželjna B kategorija", null, null]
+["Palilula, Dragoslava Srejovića", "Baza dobavljača, porudžbenice i planovi nabavke u Excelu.", "Traže 3 godine u nabavci; poželjna B kategorija", null, null],
+["Pančevo", "Pravna i administrativna dokumentacija u firmi za aluminijum, blizu kuće.", "Rok 19. decembar", null, null],
+["Beograd", "Kancelarijska administracija.", "Rok 19. decembar", null, null],
+["Beograd", "Prodajna administracija: porudžbine i dokumenta.", "Rok 19. decembar", null, null],
+["Beograd", "Logistička i magacinska dokumentacija.", "Rok 19. decembar, moguć rad u magacinu", null, null],
+["Beograd", "Koordinacija postprodaje na engleskom.", "Rok 19. decembar", null, null],
+["Beograd, Novi Sad", "Planiranje i izveštavanje u petrohemiji: blisko njenom radu u rafineriji.", "Ekspertska pozicija", null, null],
+["Beograd, hibrid", "Unos i provera podataka o fondovima, hibridno.", "", null, null],
+["Beograd, hibrid", "Operativa nabavke za online prodavnicu, hibridno.", "", null, null],
+["Beograd", "Prodajni podaci i administracija u Excelu.", "", null, null],
+["Beograd", "Administracija u akademskom izdavaštvu, na engleskom.", "", null, null],
+["Beograd", "Carinska dokumentacija.", "", null, null],
+["Beograd, hibrid", "Vođenje kancelarije i kadrovska evidencija, hibridno.", "", null, null],
+["Beograd", "Izvozna dokumentacija na engleskom.", "", null, null],
+["Beograd", "Administracija nabavke.", "", null, null],
+["Beograd", "Analiza podataka i procesa: Excel, nešto SQL.", "Kladionica", null, null],
+["Beograd", "Administracija online prodavnice apotekarskog lanca.", "", null, null],
+["Beograd", "Podrška prodaji u kancelariji.", "", null, null],
+["Od kuće", "Logistika i administracija događaja od kuće, na engleskom, prva smena.", "", null, null],
+["Beograd", "Finansijska administracija.", "Proveriti traženo iskustvo", null, null],
+["Beograd", "Finansije i kancelarijska administracija u produkcijskoj kući.", "", null, 100000],
+["Beograd", "Kancelarijska administracija na engleskom.", "", null, null],
+["Beograd", "Platni promet i interno knjigovodstvo.", "Proveriti traženo iskustvo", null, null],
+["Beograd", "Magacinska evidencija, u kancelariji.", "", null, null],
+["Beograd", "Administracija online porudžbina.", "", null, null],
+["Beograd", "Uvozna dokumentacija.", "Već se prijavila za Office Manager kod njih", null, null],
+["Beograd", "Uvozna dokumentacija za medicinsku robu.", "", null, null],
+["Beograd", "Administracija i podrška knjigovodstvu.", "", null, 100000],
+["Beograd", "Podrška prodaji u kancelariji.", "", null, null],
+["Beograd", "Finansijska i administrativna podrška.", "", null, null]
 ];
-const SECT=["corp", "ind", "corp", "ind", "corp", "trade", "trade", "trade", "trade", "serv", "ind", "corp", "ind", "corp", "trade", "corp", "trade", "serv", "trade", "corp", "serv", "trade", "trade", "ngo", "corp", "corp", "corp", "ngo", "ngo", "trade", "trade", "ind", "trade", "corp", "ind", "trade", "trade", "ngo", "corp", "ind", "corp", "trade", "corp", "ind", "ind", "trade", "trade", "corp", "corp"];
-const NEWFROM=41;
+const SECT=["corp", "ind", "corp", "ind", "corp", "trade", "trade", "trade", "trade", "serv", "ind", "corp", "ind", "corp", "trade", "corp", "trade", "serv", "trade", "corp", "serv", "trade", "trade", "ngo", "corp", "corp", "corp", "ngo", "ngo", "trade", "trade", "ind", "trade", "corp", "ind", "trade", "trade", "ngo", "corp", "ind", "corp", "trade", "corp", "ind", "ind", "trade", "trade", "corp", "corp", "ind", "trade", "trade", "trade", "trade", "ind", "corp", "trade", "trade", "corp", "trade", "corp", "trade", "corp", "corp", "trade", "trade", "corp", "corp", "corp", "corp", "corp", "trade", "trade", "trade", "trade", "trade", "trade", "trade"];
+const NEWFROM=49;
 const APPLIED=new Set(["769716", "769905", "770465", "771120", "768217", "770832", "770812", "770547", "771174", "769243", "768907", "769818", "768778", "770849", "770546", "770929", "770478", "770179", "771610", "771929", "771127", "769329", "771276", "771348", "770679", "771323", "770589", "770783", "770562", "771077", "771192", "770707", "771029", "770327", "771644", "771835", "771786", "771549", "770206"]);
 const isApp=j=>APPLIED.has(String(j.url).replace(/\/+$/,'').split('/').pop());
 const HOME=PUBLIC?[44.871,20.643]:[44.884,20.668], BRIDGE=[44.823,20.488], TERAZIJE=[44.8135,20.4605];
@@ -241,7 +271,36 @@ const J=[
 [66, "Saradnik za prodaju i korisničku podršku", "Platinum", "Zemun, Vojni put", "2027-01-02", "", "Customer contact, offers and follow-up. Secondary school and customer experience are enough.", "Long commute", "https://poslovi.infostud.com/posao/saradnik-za-prodaju-i-korisnicku-podrsku/platinum-doo/771835", [44.8415, 20.3763]],
 [63, "Termin planer", "Porsche Inter Auto S", "Čukarica, Radnička 4", "2027-01-01", "", "Schedules service appointments at the Porsche dealer.", "Ad text is an image; requirements unchecked", "https://poslovi.infostud.com/posao/termin-planer/porsche-inter-auto-s-doo/771683", [44.7852, 20.4139]],
 [61, "Junior Web Publisher", "Cheil Adriatic", "Remote", "2027-01-01", "", "Updates website content for big brands, from home. Ten openings.", "Asks CMS and Photoshop experience; first and second shift", "https://poslovi.infostud.com/posao/junior-web-publisher/cheil-adriatic-doo/771786", null],
-[57, "Referent nabavke i komercijale", "Atalian Global Services", "Palilula, Dragoslava Srejovića", "2027-01-01", "", "Supplier database, orders and purchase plans in Excel.", "Asks 3 years in procurement; B licence preferred", "https://poslovi.infostud.com/posao/referent-nabavke-i-komercijale/atalian-global-services-rs-doo/771549", [44.8033, 20.5215]]
+[57, "Referent nabavke i komercijale", "Atalian Global Services", "Palilula, Dragoslava Srejovića", "2027-01-01", "", "Supplier database, orders and purchase plans in Excel.", "Asks 3 years in procurement; B licence preferred", "https://poslovi.infostud.com/posao/referent-nabavke-i-komercijale/atalian-global-services-rs-doo/771549", [44.8033, 20.5215]],
+[64, "Saradnik za pravne i administrativne poslove", "Almex", "Pančevo", "2026-12-19", "", "Legal and admin paperwork at an aluminium firm, close to home.", "Closes 19 Dec", "https://poslovi.infostud.com/konkurs/770119", [44.871, 20.64]],
+[60, "Administrator", "Eko Pezos", "Belgrade", "2026-12-19", "", "Office administration.", "Closes 19 Dec", "https://poslovi.infostud.com/konkurs/770117", "g"],
+[60, "Referent prodaje", "Vračar d.o.o.", "Belgrade", "2026-12-19", "", "Sales office admin: orders and documents.", "Closes 19 Dec", "https://poslovi.infostud.com/konkurs/770024", "g"],
+[58, "Referent za logistiku i magacinske poslove", "Workforce HR (agency)", "Belgrade", "2026-12-19", "", "Logistics and stock paperwork.", "Closes 19 Dec. May include warehouse floor work", "https://poslovi.infostud.com/konkurs/770048", "g"],
+[60, "Automotive After-sales Coordinator", "CEHV", "Belgrade", "2026-12-19", "", "After-sales coordination in English.", "Closes 19 Dec", "https://poslovi.infostud.com/konkurs/770037", "g"],
+[74, "Ekspert za planiranje i izveštavanje (petrohemija)", "NIS", "Belgrade, Novi Sad", "2026-12-31", "", "Planning and reporting for petrochemicals: close to her refinery work.", "Expert level role", "https://poslovi.infostud.com/konkurs/771969", "g"],
+[72, "Data Entry Operator (Fund Data)", "TeleTrader", "Belgrade, hybrid", "2026-12-22", "", "Entering and checking fund data, hybrid.", "", "https://poslovi.infostud.com/konkurs/770246", "g"],
+[64, "Operativni saradnik u nabavci", "Planeta Sport", "Belgrade, hybrid", "2026-12-22", "", "Purchasing operations for an online shop, hybrid.", "", "https://poslovi.infostud.com/konkurs/770232", "g"],
+[66, "Analitičar, administrator prodaje", "Monus", "Belgrade", "2026-12-23", "", "Sales data and admin in Excel.", "", "https://poslovi.infostud.com/konkurs/770474", "g"],
+[64, "Assistant Editor", "MDPI", "Belgrade", "2026-12-24", "", "Academic publishing admin in English.", "", "https://poslovi.infostud.com/konkurs/768466", "g"],
+[62, "Referent carinskih poslova", "Flying Cargo YU", "Belgrade", "2026-12-24", "", "Customs paperwork.", "", "https://poslovi.infostud.com/konkurs/770732", "g"],
+[66, "HR & Office Coordinator", "Portfolio BI", "Belgrade, hybrid", "2026-12-25", "", "Office running and HR records, hybrid.", "", "https://poslovi.infostud.com/konkurs/770771", "g"],
+[62, "Brand Export Coordinator", "Gold drink", "Belgrade", "2026-12-25", "", "Export documents in English.", "", "https://poslovi.infostud.com/konkurs/770894", "g"],
+[66, "Administrativni referent u nabavci", "MG Group HR Services", "Belgrade", "2026-12-26", "", "Purchasing admin.", "", "https://poslovi.infostud.com/konkurs/771062", "g"],
+[64, "Junior analitičar podataka i poslovnih procesa", "AdmiralBet", "Belgrade", "2026-12-26", "", "Data and process analysis: Excel, some SQL.", "Betting company", "https://poslovi.infostud.com/konkurs/771003", "g"],
+[62, "E-commerce Administrator", "AsterFarm (Dr. Max)", "Belgrade", "2026-12-26", "", "Online shop admin for a pharmacy chain.", "", "https://poslovi.infostud.com/konkurs/770994", "g"],
+[62, "Asistent Key Account Managera", "A-Z Market", "Belgrade", "2026-12-26", "", "Sales support in the office.", "", "https://poslovi.infostud.com/konkurs/770955", "g"],
+[72, "Event Operations Coordinator", "Innovation Roundtable", "Remote", "2026-12-29", "", "Remote event logistics and admin in English, day shift.", "", "https://poslovi.infostud.com/konkurs/771184", null],
+[60, "Finansijsko-računovodstveni referent", "CarGo Taxi", "Belgrade", "2026-12-30", "", "Finance admin.", "Check experience asked", "https://poslovi.infostud.com/konkurs/771318", "g"],
+[68, "Saradnik za finansije i administraciju", "This and That Productions", "Belgrade", "2026-12-30", "100,000 to 120,000 RSD", "Finance and office admin at a production company.", "", "https://poslovi.infostud.com/konkurs/771413", "g"],
+[72, "Administrative and Office Assistant", "GrECo Tech Hub", "Belgrade", "2026-12-31", "", "Office admin in English at an insurance tech hub.", "", "https://poslovi.infostud.com/konkurs/771529", "g"],
+[60, "Saradnik za platni promet i interno knjigovodstvo", "Dox 016", "Belgrade", "2026-12-31", "", "Payments and internal bookkeeping.", "Check experience asked", "https://poslovi.infostud.com/konkurs/771576", "g"],
+[62, "Administrator magacina", "Okov International", "Belgrade", "2026-12-31", "", "Stock records, office based.", "", "https://poslovi.infostud.com/konkurs/771648", "g"],
+[62, "Referent za online prodaju", "PetSpot", "Belgrade", "2026-12-31", "", "Online orders admin.", "", "https://poslovi.infostud.com/konkurs/771659", "g"],
+[66, "Referent sektora uvoza", "Aleksandar MN", "Belgrade", "2027-01-01", "", "Import paperwork.", "Already applied to their Office Manager role", "https://poslovi.infostud.com/konkurs/771607", "g"],
+[64, "Referent uvoza", "Medipro MPM", "Belgrade", "2027-01-01", "", "Import paperwork for medical goods.", "", "https://poslovi.infostud.com/konkurs/771616", "g"],
+[70, "Administrativno-knjigovodstveni referent", "Dnd distribucija", "Belgrade", "2027-01-01", "100,000 to 140,000 RSD", "Admin and bookkeeping support.", "", "https://poslovi.infostud.com/konkurs/771710", "g"],
+[62, "Asistent prodaje", "Bigz Office Group", "Belgrade", "2027-01-01", "", "Office sales support.", "", "https://poslovi.infostud.com/konkurs/771772", "g"],
+[64, "Finansijsko računovodstveni administrativni saradnik", "Novos", "Belgrade", "2027-01-15", "", "Finance and admin support.", "", "https://poslovi.infostud.com/konkurs/771513", "g"]
 ].map((r,i)=>({id:i,rating:r[0],role:r[1],emp:r[2],place:r[3],close:r[4],pay:r[5],why:r[6],flag:r[7],url:r[8],pos:r[9],
   sector:SECT[i],place_sr:SR[i][0],why_sr:SR[i][1],flag_sr:SR[i][2],hours:SR[i][3],payMin:SR[i][4]}));
 
@@ -255,7 +314,7 @@ en:{title:n=>`Nina's job map: ${n} openings`,intro:"Pins show the fit score from
  fAll:"All",fRemote:"From home",fPan:"Pančevo",fBg:"Belgrade",
  stApply:"Apply",stHome:"From home",stIn45:m=>"Within 45 min "+(m=="car"?"by car":"by bus and train"),stSoon:"Closing in 3 days",stTime:"Home in time",
  fromHome:"from home",min:"min",h:"h",closed:"closed",today:"closes today",tomorrow:"closes tomorrow",left:n=>n+" days left",dShort:n=>n+" d",todayShort:"today",
- fit:"Fit",where:"Where",commute:"Commute",pay:"Pay",deadline:"Deadline",hours:"Hours",watch:"Watch",ad:"Open the ad",newTag:"New",appliedTag:"Applied",sector:"Sector",sec:{ngo:"NGO and international",ind:"Oil, energy and industry",corp:"Corporate and finance",trade:"Trade and logistics",serv:"Gym, food and services"},noAddr:"No address in the ad; the pin is only placed near the centre.",roadKm:k=>`Road distance by car: ${k} km (route from OpenStreetMap; the minutes are still estimates).`,dirCar:"Directions by car",dirPt:"Directions by bus and train",dirNote:"Opens Google Maps with real routes and today's traffic. Pins are approximate, so check the address in the ad.",noPay:"Not in the ad",none:"None",
+ fit:"Fit",where:"Where",commute:"Commute",pay:"Pay",deadline:"Deadline",hours:"Hours",watch:"Watch",ad:"Open the ad",newTag:"New",appliedTag:"Applied",stAllA:"Applied and not",stYes:"Applied",stNo:"Not applied yet",sector:"Sector",sec:{ngo:"NGO and international",ind:"Oil, energy and industry",corp:"Corporate and finance",trade:"Trade and logistics",serv:"Gym, food and services"},noAddr:"No address in the ad; the pin is only placed near the centre.",roadKm:k=>`Road distance by car: ${k} km (route from OpenStreetMap; the minutes are still estimates).`,dirCar:"Directions by car",dirPt:"Directions by bus and train",dirNote:"Opens Google Maps with real routes and today's traffic. Pins are approximate, so check the address in the ad.",noPay:"Not in the ad",none:"None",
  cBoth:(c,p)=>`about ${c} by car, ${p} by bus and train`,
  hrsEve:"Evening shift (works from home)",hrsAssumed:e=>`Not in the ad; assumed to end ${e}`,
  homeAt:t=>`Home at about ${t}`,lateBy:m=>`${m} min after her limit`,
@@ -282,7 +341,7 @@ sr:{title:n=>`Ninina mapa poslova: ${n} oglasa`,intro:"Pinovi pokazuju ocenu ukl
  fAll:"Svi",fRemote:"Od kuće",fPan:"Pančevo",fBg:"Beograd",
  stApply:"Prijavi se",stHome:"Od kuće",stIn45:m=>"Do 45 min "+(m=="car"?"kolima":"autobusom i vozom"),stSoon:"Rok za 3 dana",stTime:"Stiže kući na vreme",
  fromHome:"od kuće",min:"min",h:"h",closed:"zatvoren",today:"rok danas",tomorrow:"rok sutra",left:n=>"još "+n+" dana",dShort:n=>n+" d",todayShort:"danas",
- fit:"Uklapanje",where:"Gde",commute:"Putovanje",pay:"Plata",deadline:"Rok",hours:"Radno vreme",watch:"Pazi",ad:"Otvori oglas",newTag:"Novo",appliedTag:"Prijavljeno",sector:"Sektor",sec:{ngo:"NVO i međunarodne",ind:"Nafta, energetika i industrija",corp:"Korporativno i finansije",trade:"Trgovina i logistika",serv:"Teretane, hrana i usluge"},noAddr:"Oglas nema adresu; pin je samo smešten blizu centra.",roadKm:k=>`Dužina puta kolima: ${k} km (ruta iz OpenStreetMap-a; minuti su i dalje procena).`,dirCar:"Put kolima",dirPt:"Put autobusom i vozom",dirNote:"Otvara Google mape sa pravim linijama i današnjom gužvom. Lokacije su približne, pa proveri adresu u oglasu.",noPay:"Nije navedena",none:"Nema",
+ fit:"Uklapanje",where:"Gde",commute:"Putovanje",pay:"Plata",deadline:"Rok",hours:"Radno vreme",watch:"Pazi",ad:"Otvori oglas",newTag:"Novo",appliedTag:"Prijavljeno",stAllA:"Sve",stYes:"Prijavljeno",stNo:"Još bez prijave",sector:"Sektor",sec:{ngo:"NVO i međunarodne",ind:"Nafta, energetika i industrija",corp:"Korporativno i finansije",trade:"Trgovina i logistika",serv:"Teretane, hrana i usluge"},noAddr:"Oglas nema adresu; pin je samo smešten blizu centra.",roadKm:k=>`Dužina puta kolima: ${k} km (ruta iz OpenStreetMap-a; minuti su i dalje procena).`,dirCar:"Put kolima",dirPt:"Put autobusom i vozom",dirNote:"Otvara Google mape sa pravim linijama i današnjom gužvom. Lokacije su približne, pa proveri adresu u oglasu.",noPay:"Nije navedena",none:"Nema",
  cBoth:(c,p)=>`oko ${c} kolima, ${p} autobusom i vozom`,
  hrsEve:"Večernja smena (rad od kuće)",hrsAssumed:e=>`Nije navedeno; pretpostavka kraj u ${e}`,
  homeAt:t=>`Kući oko ${t}`,lateBy:m=>`${m} min posle njenog roka`,
@@ -342,7 +401,7 @@ const toMin=s=>{const [h,m]=(s||"0:0").split(":").map(Number);return h*60+(m||0)
 const hhmm=m=>String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
 const L_=j=>lang=="sr"?{place:j.place_sr,why:j.why_sr,flag:j.flag_sr}:{place:j.place,why:j.why,flag:j.flag};
 
-let mode="car",filter="all",sortBy="fit",sel=null,hov=null;
+let ast="all",mode="car",filter="all",sortBy="fit",sel=null,hov=null;
 const T=j=>j[mode];
 const $=id=>document.getElementById(id);
 
@@ -360,7 +419,8 @@ function passes(j){
   if(S.onlyTime&&lateMin(j)>0)return false;
   const mp=+S.minPay||0;if(mp>0){if(j.payMin==null){if(!S.keepNoPay)return false}else if(j.payMin<mp)return false}
   return true}
-const shown=j=>(filter=="all"||j.area==filter)&&passes(j);
+const stOk=j=>ast=="all"||(ast=="yes")==isApp(j);
+const shown=j=>(filter=="all"||j.area==filter)&&stOk(j)&&passes(j);
 document.querySelector(".day").addEventListener("input",e=>{const el=e.target;S[el.id]=el.type=="checkbox"?el.checked:el.value;
   try{localStorage.setItem("ninaMapSettings",JSON.stringify(S))}catch(_){}
   refresh()});
@@ -498,7 +558,7 @@ function renderList(){
    <div class="d"><b class="${late?"late":""}">${esc(fmtMin(T(j)))}</b><span class="${n<=3?"soon":""}">${esc(fmtDate(j.close))}, ${esc(n<0?t("closed"):n===0?t("todayShort"):t("dShort")(n))}</span></div></li>`}).join("");
 }
 function renderFilters(){const F=[["all","fAll"],["remote","fRemote"],["pancevo","fPan"],["belgrade","fBg"]];
-  $("filters").innerHTML=F.map(([k,l])=>`<button data-f="${k}" aria-pressed="${k==filter}">${esc(t(l))} (${J.filter(j=>(k=="all"||j.area==k)&&passes(j)).length})</button>`).join("")}
+  $("filters").innerHTML=F.map(([k,l])=>`<button data-f="${k}" aria-pressed="${k==filter}">${esc(t(l))} (${J.filter(j=>(k=="all"||j.area==k)&&stOk(j)&&passes(j)).length})</button>`).join("")}
 function renderSectors(){const S=[["ngo"],["ind"],["corp"],["trade"],["serv"]];
   $("sectors").innerHTML=S.map(([k])=>`<button data-s="${k}" aria-pressed="${sectors.has(k)}">${esc(t("sec")[k])} (${J.filter(j=>j.sector==k).length})</button>`).join("")}
 function renderKey(){$("key").innerHTML=t("key").map(([c,l])=>`<span><i style="background:var(--${c})"></i>${esc(l)}</span>`).join("")+
@@ -509,9 +569,12 @@ document.documentElement.lang=lang=="sr"?"sr-Latn":"en";
   $("h1").textContent=t("title")(J.length);document.title=lang=="sr"?"Ninina mapa poslova":"Nina's job map";
   document.querySelectorAll("#langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==lang));
   renderKey();refresh();if(cardState)card(...cardState)}
-function refresh(){renderSectors();stats();renderFilters();renderList();draw()}
+function renderStatus(){const F=[["all","stAllA"],["yes","stYes"],["no","stNo"]];
+  $("stfilter").innerHTML=F.map(([k,l])=>`<button data-a="${k}" aria-pressed="${k==ast}">${esc(t(l))} (${J.filter(j=>(k=="all"||(k=="yes")==isApp(j))&&(filter=="all"||j.area==filter)&&passes(j)).length})</button>`).join("")}
+function refresh(){renderStatus();renderSectors();stats();renderFilters();renderList();draw()}
 const seg=(id,attr,fn)=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   $(id).querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));fn(b.dataset[attr])});
+$("stfilter").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ast=b.dataset.a;refresh()});
 $("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.f;refresh()});
 $("sectors").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.s;sectors.has(k)?sectors.delete(k):sectors.add(k);
   try{localStorage.setItem("ninaSectors",JSON.stringify([...sectors]))}catch(_){}refresh()});
