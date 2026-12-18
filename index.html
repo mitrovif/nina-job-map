@@ -233,7 +233,7 @@ en:{title:n=>`Nina's job map: ${n} openings`,intro:"Pins show the fit score from
  fAll:"All",fRemote:"From home",fPan:"Pančevo",fBg:"Belgrade",
  stApply:"Apply",stHome:"From home",stIn45:m=>"Within 45 min "+(m=="car"?"by car":"by bus and train"),stSoon:"Closing in 3 days",stTime:"Home in time",
  fromHome:"from home",min:"min",h:"h",closed:"closed",today:"closes today",tomorrow:"closes tomorrow",left:n=>n+" days left",dShort:n=>n+" d",todayShort:"today",
- fit:"Fit",where:"Where",commute:"Commute",pay:"Pay",deadline:"Deadline",hours:"Hours",watch:"Watch",ad:"Open the ad",roadKm:k=>`Road distance by car: ${k} km (route from OpenStreetMap; the minutes are still estimates).`,dirCar:"Directions by car",dirPt:"Directions by bus and train",dirNote:"Opens Google Maps with real routes and today's traffic. Pins are approximate, so check the address in the ad.",noPay:"Not in the ad",none:"None",
+ fit:"Fit",where:"Where",commute:"Commute",pay:"Pay",deadline:"Deadline",hours:"Hours",watch:"Watch",ad:"Open the ad",noAddr:"No address in the ad; the pin is only placed near the centre.",roadKm:k=>`Road distance by car: ${k} km (route from OpenStreetMap; the minutes are still estimates).`,dirCar:"Directions by car",dirPt:"Directions by bus and train",dirNote:"Opens Google Maps with real routes and today's traffic. Pins are approximate, so check the address in the ad.",noPay:"Not in the ad",none:"None",
  cBoth:(c,p)=>`about ${c} by car, ${p} by bus and train`,
  hrsEve:"Evening shift (works from home)",hrsAssumed:e=>`Not in the ad; assumed to end ${e}`,
  homeAt:t=>`Home at about ${t}`,lateBy:m=>`${m} min after her limit`,
@@ -246,10 +246,10 @@ en:{title:n=>`Nina's job map: ${n} openings`,intro:"Pins show the fit score from
  pkNB:"Fairly easy. Business parks in Novi Beograd often have their own parking or paid lots nearby.",
  pkZemun:"Mixed. Paid zones near old Zemun, easier at warehouses and on the outskirts.",
  pkEdge:"Usually easy. Sites on the edge of the city tend to have their own parking.",
- homeCard:n=>`${n} jobs she can do from here, no commute:`,bgH:"Belgrade, district not given",bgP:(n,c,p)=>`${n} ads say only "Belgrade". Commute is estimated to the centre (Terazije): ${c} by car, ${p} by bus and train.`,
+ homeCard:n=>`${n} jobs she can do from here, no commute:`,bgH:"Belgrade, district not given",bgP:(n,c,p)=>`${n} ads say only "Belgrade". On the map they sit in a dashed ring around the centre, not at real addresses. Commute is estimated to Terazije: ${c} by car, ${p} by bus and train.`,
  muniP:n=>n?`${n} job${n>1?"s":""} placed here:`:"No jobs placed in this municipality.",
  jobs:"jobs",bgLbl:"Belgrade, no district",hidden:n=>`${n} hidden by her working day or pay settings.`,
- key:[["g1","80+ Apply"],["g2","70 to 79 Apply"],["y","60 to 69 Quick apply"],["gr","Under 60 Try"]],keyCar:"Car",keyBus:"Bus or train, then city transport (dotted)",keyDash:"Dashed circle: ads that say only \"Belgrade\"",keyRoad:"Main roads (motorways and state roads only)",
+ key:[["g1","80+ Apply"],["g2","70 to 79 Apply"],["y","60 to 69 Quick apply"],["gr","Under 60 Try"]],keyCar:"Car",keyBus:"Bus or train, then city transport (dotted)",keyDash:"Numbered circles group nearby jobs: click one to zoom in. Black-ringed pins: ads with no address",keyRoad:"Main roads (motorways and state roads only)",
  verdict:{"Apply":"Apply","Quick apply":"Quick apply","Try":"Try"}},
 sr:{title:n=>`Ninina mapa poslova: ${n} oglasa`,intro:"Pinovi pokazuju ocenu uklapanja, od tamnozelene (najbolje) do sive. Pređi preko pina ili reda da vidiš put kolima i autobusom ili vozom. Vreme putovanja je procena za radni dan ujutru.",
  view:"Prikaz",vClose:"Pančevo do Beograda",vWide:"Cela oblast",by:"Putovanje",car:"Kolima",pt:"Autobusom i vozom",
@@ -260,7 +260,7 @@ sr:{title:n=>`Ninina mapa poslova: ${n} oglasa`,intro:"Pinovi pokazuju ocenu ukl
  fAll:"Svi",fRemote:"Od kuće",fPan:"Pančevo",fBg:"Beograd",
  stApply:"Prijavi se",stHome:"Od kuće",stIn45:m=>"Do 45 min "+(m=="car"?"kolima":"autobusom i vozom"),stSoon:"Rok za 3 dana",stTime:"Stiže kući na vreme",
  fromHome:"od kuće",min:"min",h:"h",closed:"zatvoren",today:"rok danas",tomorrow:"rok sutra",left:n=>"još "+n+" dana",dShort:n=>n+" d",todayShort:"danas",
- fit:"Uklapanje",where:"Gde",commute:"Putovanje",pay:"Plata",deadline:"Rok",hours:"Radno vreme",watch:"Pazi",ad:"Otvori oglas",roadKm:k=>`Dužina puta kolima: ${k} km (ruta iz OpenStreetMap-a; minuti su i dalje procena).`,dirCar:"Put kolima",dirPt:"Put autobusom i vozom",dirNote:"Otvara Google mape sa pravim linijama i današnjom gužvom. Lokacije su približne, pa proveri adresu u oglasu.",noPay:"Nije navedena",none:"Nema",
+ fit:"Uklapanje",where:"Gde",commute:"Putovanje",pay:"Plata",deadline:"Rok",hours:"Radno vreme",watch:"Pazi",ad:"Otvori oglas",noAddr:"Oglas nema adresu; pin je samo smešten blizu centra.",roadKm:k=>`Dužina puta kolima: ${k} km (ruta iz OpenStreetMap-a; minuti su i dalje procena).`,dirCar:"Put kolima",dirPt:"Put autobusom i vozom",dirNote:"Otvara Google mape sa pravim linijama i današnjom gužvom. Lokacije su približne, pa proveri adresu u oglasu.",noPay:"Nije navedena",none:"Nema",
  cBoth:(c,p)=>`oko ${c} kolima, ${p} autobusom i vozom`,
  hrsEve:"Večernja smena (rad od kuće)",hrsAssumed:e=>`Nije navedeno; pretpostavka kraj u ${e}`,
  homeAt:t=>`Kući oko ${t}`,lateBy:m=>`${m} min posle njenog roka`,
@@ -273,10 +273,10 @@ sr:{title:n=>`Ninina mapa poslova: ${n} oglasa`,intro:"Pinovi pokazuju ocenu ukl
  pkNB:"Prilično lako. Poslovni parkovi na Novom Beogradu često imaju svoj parking ili naplatne parkinge u blizini.",
  pkZemun:"Promenljivo. Naplatne zone kod starog Zemuna, lakše kod magacina i na periferiji.",
  pkEdge:"Obično lako. Firme na obodu grada uglavnom imaju svoj parking.",
- homeCard:n=>`${n} posla koja može da radi odavde, bez putovanja:`,bgH:"Beograd, deo grada nije naveden",bgP:(n,c,p)=>`${n} oglasa kaže samo "Beograd". Putovanje je procenjeno do centra (Terazije): ${c} kolima, ${p} autobusom i vozom.`,
+ homeCard:n=>`${n} posla koja može da radi odavde, bez putovanja:`,bgH:"Beograd, deo grada nije naveden",bgP:(n,c,p)=>`${n} oglasa kaže samo "Beograd". Na mapi su u isprekidanom krugu oko centra, ne na pravim adresama. Putovanje je procenjeno do Terazija: ${c} kolima, ${p} autobusom i vozom.`,
  muniP:n=>n?`Ovde je smešteno oglasa: ${n}`:"U ovoj opštini nema oglasa.",
  jobs:"oglasa",bgLbl:"Beograd, bez dela grada",hidden:n=>`Sakriveno zbog radnog vremena ili plate: ${n}.`,
- key:[["g1","80+ Prijavi se"],["g2","70 do 79 Prijavi se"],["y","60 do 69 Brza prijava"],["gr","Ispod 60 Pokušaj"]],keyCar:"Kolima",keyBus:"Autobus ili voz, pa gradski prevoz (tačkasto)",keyDash:"Isprekidani krug: oglasi koji kažu samo \"Beograd\"",keyRoad:"Glavni putevi (samo autoputevi i državni putevi)",
+ key:[["g1","80+ Prijavi se"],["g2","70 do 79 Prijavi se"],["y","60 do 69 Brza prijava"],["gr","Ispod 60 Pokušaj"]],keyCar:"Kolima",keyBus:"Autobus ili voz, pa gradski prevoz (tačkasto)",keyDash:"Krugovi sa brojem spajaju obližnje oglase: klikni da uvećaš. Pinovi sa crnim obodom: oglasi bez adrese",keyRoad:"Glavni putevi (samo autoputevi i državni putevi)",
  verdict:{"Apply":"Prijavi se","Quick apply":"Brza prijava","Try":"Pokušaj"}}};
 let lang=location.hash==="#sr"?"sr":"en";
 const t=k=>TX[lang][k];
@@ -379,25 +379,37 @@ function routeFC(){const rj=hov!==null?J[hov]:typeof sel==="number"?J[sel]:null;
   const RG=rj&&ROADGEO[rj.id];if(rj)loadRoads(rj);
   if(LG)for(const md of ["car","pt"])LG[md].forEach((g,i)=>f.push({type:"Feature",properties:{k:md=="car"?"car":g.k,on:md==mode?1:0},geometry:{type:"LineString",coordinates:RG?RG[md][i].c:g.p.map(ll)}}));
   return {type:"FeatureCollection",features:f}}
-function drawRoute(){if(!map||!map.getSource("route"))return;map.getSource("route").setData(routeFC());
+function drawRoute(){if(!map||!map.getSource("route"))return;map.getSource("route").setData(routeFC());if(map.getSource("jobs"))map.getSource("jobs").setData(jobsFC());
   legMarkers.forEach(m=>m.remove());legMarkers=[];
   const rj=hov!==null?J[hov]:typeof sel==="number"?J[sel]:null;const LG=rj&&legs(rj);if(!LG)return;
   const RG=ROADGEO[rj.id];
   LG[mode].forEach((g,i)=>{if(g.m<4)return;const el=document.createElement("div");el.className="lg"+(mode=="pt"?" pt":"");el.textContent=g.m+" "+t("min");
     const c=RG?RG[mode][i].c[Math.floor(RG[mode][i].c.length/2)]:ll(g.p[Math.floor(g.p.length/2)]);
     legMarkers.push(new maplibregl.Marker({element:el}).setLngLat(c).addTo(map))})}
-function drawMarkers(){if(!map)return;markers.forEach(m=>m.remove());markers=[];
-  const add=(el,pos,z)=>{const m=new maplibregl.Marker({element:el}).setLngLat(ll(pos)).addTo(map);if(z)el.style.zIndex=z;markers.push(m);return m};
-  const gen=J.filter(j=>j.generic&&shown(j));
-  if(gen.length){const el=document.createElement("div");el.className="gn";el.setAttribute("role","button");el.tabIndex=0;el.title=t("bgLbl");
-    el.innerHTML=`<div>${gen.length}<small>${esc(t("jobs"))}</small></div>`;el.onclick=()=>{sel=null;card("bg")};add(el,TERAZIJE,1)}
-  for(const j of J.filter(j=>shown(j)&&!j.remote&&!j.generic).sort((a,b)=>a.rating-b.rating)){
-    const el=document.createElement("div");el.className="mk"+(j.id===sel||j.id===hov?" big":"");el.style.background=colr(j.rating);el.style.color=txt(j.rating);
-    el.textContent=j.rating;el.title=j.role+", "+j.emp;el.setAttribute("role","button");el.tabIndex=0;
-    el.onmouseenter=()=>{hov=j.id;drawRoute()};el.onmouseleave=()=>{hov=null;drawRoute()};
-    el.onclick=e=>{e.stopPropagation();pick(j.id)};el.onkeydown=e=>{if(e.key=="Enter")pick(j.id)};add(el,j.pos,2+j.rating)}
-  const rem=J.filter(j=>j.remote&&shown(j));const el=document.createElement("div");el.className="hm";el.title=HOMELBL[lang];el.setAttribute("role","button");el.tabIndex=0;
-  el.innerHTML=`⌂${rem.length?`<b>${rem.length}</b>`:""}`;el.onclick=()=>{sel=null;card("home")};add(el,HOME,200)}
+function genPos(j){const g=J.filter(x=>x.generic);const i=g.indexOf(j),n=g.length,a=2*Math.PI*i/n;return [TERAZIJE[0]+0.0032*Math.sin(a),TERAZIJE[1]+0.0045*Math.cos(a)]}
+function jobsFC(){return {type:"FeatureCollection",features:J.filter(j=>shown(j)&&!j.remote).map(j=>({type:"Feature",id:j.id,
+  properties:{id:j.id,r:j.rating,gen:j.generic?1:0,col:colr(j.rating),tc:txt(j.rating),hot:(j.id===sel||j.id===hov)?1:0},
+  geometry:{type:"Point",coordinates:ll(j.generic?genPos(j):j.pos)}}))}}
+let homeMk=null;
+function drawMarkers(){if(!map||!map.getSource("jobs"))return;map.getSource("jobs").setData(jobsFC());
+  if(homeMk)homeMk.remove();const rem=J.filter(j=>j.remote&&shown(j));const el=document.createElement("div");el.className="hm";el.title=HOMELBL[lang];el.setAttribute("role","button");el.tabIndex=0;
+  el.innerHTML=`⌂${rem.length?`<b>${rem.length}</b>`:""}`;el.onclick=()=>{sel=null;card("home")};homeMk=new maplibregl.Marker({element:el}).setLngLat(ll(HOME)).addTo(map)}
+function addJobLayers(){
+  map.addSource("jobs",{type:"geojson",data:jobsFC(),cluster:true,clusterRadius:38,clusterMaxZoom:15,clusterProperties:{best:["max",["get","r"]]}});
+  const font=["Noto Sans Bold"];
+  map.addSource("genring",{type:"geojson",data:{type:"Feature",properties:{},geometry:{type:"LineString",coordinates:Array.from({length:61},(_,i)=>{const a=2*Math.PI*i/60;return [TERAZIJE[1]+0.0045*Math.cos(a),TERAZIJE[0]+0.0032*Math.sin(a)]})}}});
+  map.addLayer({id:"genring",type:"line",source:"genring",minzoom:14,paint:{"line-color":"#111","line-width":1.5,"line-dasharray":[2,2],"line-opacity":0.6}});
+  map.addLayer({id:"clu",type:"circle",source:"jobs",filter:["has","point_count"],paint:{"circle-color":["step",["get","best"],"#b4b4b4",60,"#f0c419",70,"#4caf5a",80,"#12824a"],"circle-radius":["step",["get","point_count"],16,5,20,15,25],"circle-stroke-color":"#fff","circle-stroke-width":3}});
+  map.addLayer({id:"clu-n",type:"symbol",source:"jobs",filter:["has","point_count"],layout:{"text-field":["concat",["to-string",["get","point_count"]]," ",lang=="sr"?"oglasa":"jobs"],"text-font":font,"text-size":11,"text-allow-overlap":true},paint:{"text-color":["step",["get","best"],"#111",70,"#fff"]}});
+  map.addLayer({id:"pts",type:"circle",source:"jobs",filter:["!",["has","point_count"]],paint:{"circle-color":["get","col"],"circle-radius":["case",["==",["get","hot"],1],17,13],"circle-stroke-color":["case",["==",["get","gen"],1],"#111","#fff"],"circle-stroke-width":2}});
+  map.addLayer({id:"pts-n",type:"symbol",source:"jobs",filter:["!",["has","point_count"]],layout:{"text-field":["to-string",["get","r"]],"text-font":font,"text-size":11,"text-allow-overlap":true},paint:{"text-color":["get","tc"]}});
+  map.addLayer({id:"gen-lbl",type:"symbol",source:"genring",minzoom:14,layout:{"symbol-placement":"line","text-field":lang=="sr"?"Oglasi bez adrese, raspoređeni oko centra":"Ads without an address, spread around the centre","text-font":["Noto Sans Regular"],"text-size":11},paint:{"text-color":"#111","text-halo-color":"#fff","text-halo-width":2}});
+  map.on("click","clu",e=>{const f=e.features[0];e.preventDefault();map.getSource("jobs").getClusterExpansionZoom(f.properties.cluster_id).then(z=>map.easeTo({center:f.geometry.coordinates,zoom:Math.min(z+0.3,17)}))});
+  map.on("click","pts",e=>{e.preventDefault();pick(e.features[0].properties.id)});
+  map.on("mousemove","pts",e=>{map.getCanvas().style.cursor="pointer";const id=e.features[0].properties.id;if(id!==hov){hov=id;drawRoute()}});
+  map.on("mouseleave","pts",()=>{map.getCanvas().style.cursor="";hov=null;drawRoute()});
+  map.on("mouseenter","clu",()=>map.getCanvas().style.cursor="zoom-in");map.on("mouseleave","clu",()=>map.getCanvas().style.cursor="");
+}
 function draw(){drawMarkers();drawRoute()}
 function initMap(){
   if(!window.maplibregl){$("mapErr").hidden=false;$("mapErr").textContent=lang=="sr"?"Mapa nije mogla da se učita. Lista i dalje radi.":"The map could not load. The list still works.";return}
@@ -408,13 +420,13 @@ function initMap(){
     map.addSource("muni",{type:"geojson",data:muniFC()});
     map.addLayer({id:"muni-fill",type:"fill",source:"muni",paint:{"fill-color":["case",["==",["get","pan"],1],"#e4002b",["==",["get","bg"],1],"#8a7f6a","#000"],"fill-opacity":["case",["==",["get","pan"],1],0.03,["==",["get","bg"],1],0.06,0]}});
     map.addLayer({id:"muni-line",type:"line",source:"muni",paint:{"line-color":["case",["==",["get","pan"],1],"#e4002b","#7a7466"],"line-width":["case",["==",["get","pan"],1],2,1],"line-opacity":0.55,"line-dasharray":[3,2]}});
-    map.on("click","muni-fill",e=>{if(e.defaultPrevented)return;card("muni",e.features[0].properties.n)});
+    map.on("click","muni-fill",e=>{if(e.defaultPrevented)return;if(map.queryRenderedFeatures(e.point,{layers:["pts","clu"]}).length)return;card("muni",e.features[0].properties.n)});
     map.addSource("route",{type:"geojson",data:routeFC()});
     map.addLayer({id:"route-casing",type:"line",source:"route",filter:["==",["get","on"],1],layout:{"line-join":"round","line-cap":"round"},paint:{"line-color":"#fff","line-width":9}});
     for(const [id,k,col,dash] of [["r-car","car","#111",null],["r-bus","bus","#1769d1",[2.5,1.5]],["r-local","local","#1769d1",[0.5,1.6]],["r-walk","walk","#1769d1",[0.3,2]]]){
       const lay={id,type:"line",source:"route",filter:["==",["get","k"],k],layout:{"line-join":"round","line-cap":"round"},paint:{"line-color":col,"line-width":["case",["==",["get","on"],1],5,3],"line-opacity":["case",["==",["get","on"],1],1,0.35]}};
       if(dash)lay.paint["line-dasharray"]=dash;map.addLayer(lay)}
-    draw()});
+    addJobLayers();draw()});
 }
 // ---- cards ----
 const jobLine=j=>`<div class="mini" data-id="${j.id}"><b>${j.rating}</b>${esc(j.role)}, ${esc(j.emp)} · ${esc(fmtMin(T(j)))} · ${esc(fmtDate(j.close))}</div>`;
@@ -435,7 +447,7 @@ function card(kind,j){cardState=[kind,j];const b=$("cardBody");
     const hrs=j.hours=="eve"?t("hrsEve"):j.hours?j.hours.replace("-"," – ".replace("–","to")):t("hrsAssumed")(S.ends);
     b.innerHTML=`<h2>${esc(j.role)}</h2><div class="e">${esc(j.emp)}</div>
     <dl class="meta"><dt>${esc(t("fit"))}</dt><dd><b>${j.rating}</b>, ${esc(t("verdict")[j.verdict])}</dd>
-    <dt>${esc(t("where"))}</dt><dd>${esc(l.place)}</dd>
+    <dt>${esc(t("where"))}</dt><dd>${esc(l.place)}${j.generic?`<br><span class="flag">${esc(t("noAddr"))}</span>`:""}</dd>
     <dt>${esc(t("commute"))}</dt><dd>${j.remote?esc(t("none")):esc(t("cBoth")(fmtMin(j.car),fmtMin(j.pt)))}</dd>
     <dt>${esc(t("hours"))}</dt><dd>${esc(hrs)}${ha!=null&&!j.remote?`<br><span class="${late?"late":""}">${esc(t("homeAt")(hhmm(ha)))}${late?", "+esc(t("lateBy")(late)):""}</span>`:""}</dd>
     <dt>${esc(t("pay"))}</dt><dd>${esc(j.pay||t("noPay"))}</dd>
@@ -464,7 +476,8 @@ function renderFilters(){const F=[["all","fAll"],["remote","fRemote"],["pancevo"
   $("filters").innerHTML=F.map(([k,l])=>`<button data-f="${k}" aria-pressed="${k==filter}">${esc(t(l))} (${J.filter(j=>(k=="all"||j.area==k)&&passes(j)).length})</button>`).join("")}
 function renderKey(){$("key").innerHTML=t("key").map(([c,l])=>`<span><i style="background:var(--${c})"></i>${esc(l)}</span>`).join("")+
   `<span><i class="l" style="background:var(--car)"></i>${esc(t("keyCar"))}</span><span><i class="l" style="background:var(--bus)"></i>${esc(t("keyBus"))}</span><span>${esc(t("keyDash"))}</span>`}
-function applyLang(){document.documentElement.lang=lang=="sr"?"sr-Latn":"en";
+function applyLang(){if(map&&map.getLayer&&map.getLayer("clu-n")){map.setLayoutProperty("clu-n","text-field",["concat",["to-string",["get","point_count"]]," ",lang=="sr"?"oglasa":"jobs"]);map.setLayoutProperty("gen-lbl","text-field",lang=="sr"?"Oglasi bez adrese, raspoređeni oko centra":"Ads without an address, spread around the centre")}
+document.documentElement.lang=lang=="sr"?"sr-Latn":"en";
   document.querySelectorAll("[data-t]").forEach(el=>{const v=t(el.dataset.t);if(typeof v=="string")el.textContent=v});
   $("h1").textContent=t("title")(J.length);document.title=lang=="sr"?"Ninina mapa poslova":"Nina's job map";
   document.querySelectorAll("#langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==lang));
