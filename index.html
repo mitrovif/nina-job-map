@@ -90,7 +90,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 
 <style>
 .side h2{font-size:24px;margin-bottom:10px}
-.day{border:2px solid var(--ink);padding:12px;margin-bottom:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.day{border:2px solid var(--ink);padding:12px;margin:16px 0 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
 .day h3{grid-column:1/-1;margin:0;font-size:16px}
 .day label{font-size:13px;color:var(--grey);display:flex;flex-direction:column;gap:2px}
 .day input[type=time],.day input[type=number]{font-size:16px;padding:8px;border:1px solid var(--grey);background:var(--bg);min-height:44px;width:100%}
@@ -116,6 +116,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .note{font-size:13px;color:var(--grey);margin-top:10px}
 </style>
 <section class="side">
+
+<h2 data-t="openings"></h2>
+<div class="bar"><div class="seg" id="stfilter"></div></div>
+<div class="bar"><div class="seg" id="filters"></div></div>
+<div class="bar"><span data-t="sector"></span><div class="seg" id="sectors"></div></div>
+<div class="bar"><span data-t="sortBy"></span><div class="seg" id="sorts"><button data-s="fit" aria-pressed="true" data-t="sFit"></button><button data-s="time" aria-pressed="false" data-t="sTime"></button><button data-s="due" aria-pressed="false" data-t="sDue"></button></div></div>
+<p class="hidden"><span id="hiddenNote"></span> <button type="button" id="showAll" class="linkbtn"></button></p>
+<ul id="list"></ul>
 <div class="day">
 <h3 data-t="dayH"></h3>
 <label><span data-t="ends"></span><input type="time" id="ends" value="16:00"></label>
@@ -125,13 +133,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 <label><span data-t="minPay"></span><input type="number" id="minPay" min="0" step="5000" placeholder="0" inputmode="numeric"></label>
 <label class="chk" style="grid-column:auto"><input type="checkbox" id="keepNoPay" checked><span data-t="keepNoPay"></span></label>
 </div>
-<h2 data-t="openings"></h2>
-<div class="bar"><div class="seg" id="stfilter"></div></div>
-<div class="bar"><div class="seg" id="filters"></div></div>
-<div class="bar"><span data-t="sector"></span><div class="seg" id="sectors"></div></div>
-<div class="bar"><span data-t="sortBy"></span><div class="seg" id="sorts"><button data-s="fit" aria-pressed="true" data-t="sFit"></button><button data-s="time" aria-pressed="false" data-t="sTime"></button><button data-s="due" aria-pressed="false" data-t="sDue"></button></div></div>
-<p class="hidden"><span id="hiddenNote"></span> <button type="button" id="showAll" class="linkbtn"></button></p>
-<ul id="list"></ul>
 <details class="about"><summary data-t="noteH"></summary><p class="note" data-t="note"></p></details>
 </section>
 </div>
@@ -225,8 +226,8 @@ const SR=[
 ];
 const SECT=["corp", "ind", "corp", "ind", "corp", "trade", "trade", "trade", "trade", "serv", "ind", "corp", "ind", "corp", "trade", "corp", "trade", "serv", "trade", "corp", "serv", "trade", "trade", "ngo", "corp", "corp", "corp", "ngo", "ngo", "trade", "trade", "ind", "trade", "corp", "ind", "trade", "trade", "ngo", "corp", "ind", "corp", "trade", "corp", "ind", "ind", "trade", "trade", "corp", "corp", "ind", "trade", "trade", "trade", "trade", "ind", "corp", "trade", "trade", "corp", "trade", "corp", "trade", "corp", "corp", "trade", "trade", "corp", "corp", "corp", "corp", "corp", "trade", "trade", "trade", "trade", "trade", "trade", "trade", "ngo"];
 const NEWFROM=49;
-const APPLIED=new Set(["769716", "769905", "770465", "771120", "768217", "770832", "770812", "770547", "771174", "769243", "768907", "769818", "768778", "770849", "770546", "770929", "770478", "770179", "771610", "771929", "771127", "769329", "771276", "771348", "770679", "771323", "770589", "770783", "770562", "771077", "771192", "770707", "771029", "770327", "771644", "771835", "771786", "771549", "770206", "770117", "770024", "770037", "770232", "771062", "770955", "771529", "771576", "771659", "771772", "771513", "771969", "771607", "771616", "771648", "771710", "771184"]);
-const STAT={"769950": ["skip", "Position already filled", "Pozicija je već popunjena"], "770409": ["skip", "Six day week and visits to petrol stations", "Šestodnevna radna nedelja i obilazak pumpi"], "771699": ["skip", "Needs HR experience and labour law", "Traži HR iskustvo i radno pravo"], "769981": ["skip", "Gym job. We agreed to leave these out","Posao u teretani. Dogovorili smo da ih preskačemo"], "770007": ["skip", "Front desk job. We agreed to leave these out","Rad na recepciji. Dogovorili smo da ih preskačemo"], "770454": ["skip", "Front desk job. We agreed to leave these out","Rad na recepciji. Dogovorili smo da ih preskačemo"], "771381": ["skip", "Needs fluent German", "Traži tečan nemački"], "770119": ["skip", "Needs a law degree and 3 years of legal work", "Traži diplomu prava i 3 godine pravnog iskustva"], "770048": ["skip", "Needs import and export experience and physical warehouse work", "Traži iskustvo u uvozu i izvozu i fizički rad u magacinu"], "768466": ["skip", "Needs a master's degree or PhD", "Traži master ili doktorat"], "770732": ["skip", "Needs a customs agent licence", "Traži licencu carinskog zastupnika"], "770474": ["skip", "Needs 2 years in the same role and advanced Power Query", "Traži 2 godine na istom poslu i napredni Power Query"], "770771": ["skip", "Needs 2 to 4 years in recruitment", "Traži 2 do 4 godine u regrutaciji"], "770894": ["skip", "Needs 2 years in marketing", "Traži 2 godine u marketingu"], "771318": ["skip", "Accounting experience is required", "Obavezno iskustvo u računovodstvu"], "771413": ["skip", "Needs 3 years of accounting", "Traži 3 godine računovodstva"], "182808": ["todo", "Your step: create an IOM account and apply. Closes 20 Dec", "Tvoj korak: napravi nalog na IOM sajtu i prijavi se. Rok 20. decembar"], "770246": ["todo", "Your step: apply on the TeleTrader site", "Tvoj korak: prijavi se na sajtu TeleTradera"], "771003": ["todo", "Your step: apply on the AdmiralBet site", "Tvoj korak: prijavi se na sajtu AdmiralBeta"], "770994": ["todo", "Your step: apply on the Dr. Max site", "Tvoj korak: prijavi se na sajtu Dr. Max"], "771626": ["todo", "Your step: create a Gategroup Workday account and apply", "Tvoj korak: napravi Workday nalog za Gategroup i prijavi se"], "771683": ["todo", "Your step: create an account on the Porsche site and apply", "Tvoj korak: napravi nalog na Porsche sajtu i prijavi se"], "290239": ["todo", "Your step: create a UN Careers account and apply. Closes 29 Dec", "Tvoj korak: napravi nalog na UN Careers i prijavi se. Rok 29. decembar"]};
+const APPLIED=new Set(["769716", "769905", "770465", "771120", "768217", "770832", "770812", "770547", "771174", "769243", "768907", "769818", "768778", "770849", "770546", "770929", "770478", "770179", "771610", "771929", "771127", "769329", "771276", "771348", "770679", "771323", "770589", "770783", "770562", "771077", "771192", "770707", "771029", "770327", "771644", "771835", "771786", "771549", "770206", "770117", "770024", "770037", "770232", "771062", "770955", "771529", "771576", "771659", "771772", "771513", "771969", "771607", "771616", "771648", "771710", "771184", "770474"]);
+const STAT={"769950": ["skip", "Position already filled", "Pozicija je već popunjena"], "770409": ["skip", "Six day week and visits to petrol stations", "Šestodnevna radna nedelja i obilazak pumpi"], "771699": ["skip", "Needs HR experience and labour law", "Traži HR iskustvo i radno pravo"], "769981": ["skip", "Gym job. We agreed to leave these out","Posao u teretani. Dogovorili smo da ih preskačemo"], "770007": ["skip", "Front desk job. We agreed to leave these out","Rad na recepciji. Dogovorili smo da ih preskačemo"], "770454": ["skip", "Front desk job. We agreed to leave these out","Rad na recepciji. Dogovorili smo da ih preskačemo"], "771381": ["skip", "Needs fluent German", "Traži tečan nemački"], "770119": ["skip", "Needs a law degree and 3 years of legal work", "Traži diplomu prava i 3 godine pravnog iskustva"], "770048": ["skip", "Needs import and export experience and physical warehouse work", "Traži iskustvo u uvozu i izvozu i fizički rad u magacinu"], "768466": ["skip", "Needs a master's degree or PhD", "Traži master ili doktorat"], "770732": ["skip", "Needs a customs agent licence", "Traži licencu carinskog zastupnika"], "770771": ["skip", "Needs 2 to 4 years in recruitment", "Traži 2 do 4 godine u regrutaciji"], "770894": ["skip", "Needs 2 years in marketing", "Traži 2 godine u marketingu"], "771318": ["skip", "Accounting experience is required", "Obavezno iskustvo u računovodstvu"], "771413": ["skip", "Needs 3 years of accounting", "Traži 3 godine računovodstva"], "182808": ["todo", "Your step: create an IOM account and apply. Closes 20 Dec", "Tvoj korak: napravi nalog na IOM sajtu i prijavi se. Rok 20. decembar"], "770246": ["todo", "Your step: apply on the TeleTrader site", "Tvoj korak: prijavi se na sajtu TeleTradera"], "771003": ["todo", "Your step: apply on the AdmiralBet site", "Tvoj korak: prijavi se na sajtu AdmiralBeta"], "770994": ["todo", "Your step: apply on the Dr. Max site", "Tvoj korak: prijavi se na sajtu Dr. Max"], "771626": ["todo", "Your step: create a Gategroup Workday account and apply", "Tvoj korak: napravi Workday nalog za Gategroup i prijavi se"], "771683": ["todo", "Your step: create an account on the Porsche site and apply", "Tvoj korak: napravi nalog na Porsche sajtu i prijavi se"], "290239": ["todo", "Your step: create a UN Careers account and apply. Closes 29 Dec", "Tvoj korak: napravi nalog na UN Careers i prijavi se. Rok 29. decembar"]};
 const stOf=j=>STAT[String(j.url).replace(/\/+$/,"").split("/").pop()];
 const stTag=j=>{if(isApp(j))return "";const x=stOf(j);if(!x)return ` <span class="opentag">${esc(t("openTag"))}</span>`;return x[0]=="skip"?` <span class="skiptag">${esc(t("skipTag"))}</span>`:` <span class="todotag">${esc(t("todoTag"))}</span>`};
 const stWhy=j=>{if(isApp(j))return "";const x=stOf(j);return x?`<div class="stwhy">${esc(lang=="sr"?x[2]:x[1])}</div>`:""};
@@ -341,7 +342,7 @@ en:{title:n=>`Nina's job map: ${n} jobs`,intro:"Every job we looked at, where it
  pkEdge:"Usually easy. Sites on the edge of the city tend to have their own parking.",
  homeCard:n=>`${n} jobs you can do from home, no commute:`,bgH:"Belgrade, district not given",bgP:(n,c,p)=>`${n} ads say only "Belgrade". On the map they sit in a dashed ring around the centre, not at real addresses. Commute is estimated to Terazije: ${c} by car, ${p} by bus and train.`,
  muniP:n=>n?`${n} job${n>1?"s":""} placed here:`:"No jobs placed in this municipality.",
- jobs:"jobs",bgLbl:"Belgrade, no district",hidden:n=>`${n} jobs are hidden by your settings (working day, pay or sector).`,
+ jobs:"jobs",bgLbl:"Belgrade, no district",hidden:n=>`${n} jobs are hidden by your settings (working day and pay below, or sector).`,
  key:[["g1","80 and up: strong fit"],["g2","70 to 79: strong fit"],["y","60 to 69: good fit"],["gr","Under 60: long shot"]],keyCar:"Car",keyBus:"Bus or train, then city transport (dotted)",keyDash:"Numbered circles group nearby jobs: click one to zoom in. Black-ringed pins: ads with no address",keyRoad:"Main roads (motorways and state roads only)",
  verdict:{"Apply":"Strong fit","Quick apply":"Good fit","Try":"Long shot"}},
 sr:{title:n=>`Ninina mapa: ${n} poslova`,intro:"Svi poslovi koje smo pregledali, gde su i koliko traje put od kuće. U listi plavo znači da je prijava poslata, narandžasto da imaš još jedan korak, a sivo da smo ga preskočili, uz razlog. Boja pina pokazuje koliko ti posao odgovara. Dodirni pin ili posao da vidiš put.",
@@ -368,7 +369,7 @@ sr:{title:n=>`Ninina mapa: ${n} poslova`,intro:"Svi poslovi koje smo pregledali,
  pkEdge:"Obično lako. Firme na obodu grada uglavnom imaju svoj parking.",
  homeCard:n=>`Poslovi koje možeš da radiš od kuće, bez putovanja: ${n}`,bgH:"Beograd, deo grada nije naveden",bgP:(n,c,p)=>`${n} oglasa kaže samo "Beograd". Na mapi su u isprekidanom krugu oko centra, ne na pravim adresama. Putovanje je procenjeno do Terazija: ${c} kolima, ${p} autobusom i vozom.`,
  muniP:n=>n?`Ovde je smešteno oglasa: ${n}`:"U ovoj opštini nema oglasa.",
- jobs:"oglasa",bgLbl:"Beograd, bez dela grada",hidden:n=>`Tvoja podešavanja (radno vreme, plata ili sektor) sakrivaju poslova: ${n}.`,
+ jobs:"oglasa",bgLbl:"Beograd, bez dela grada",hidden:n=>`Tvoja podešavanja (radno vreme i plata ispod, ili sektor) sakrivaju poslova: ${n}.`,
  key:[["g1","80 i više: odlično"],["g2","70 do 79: odlično"],["y","60 do 69: dobro"],["gr","Ispod 60: slabije"]],keyCar:"Kolima",keyBus:"Autobus ili voz, pa gradski prevoz (tačkasto)",keyDash:"Krugovi sa brojem spajaju obližnje oglase: klikni da uvećaš. Pinovi sa crnim obodom: oglasi bez adrese",keyRoad:"Glavni putevi (samo autoputevi i državni putevi)",
  verdict:{"Apply":"Odlično","Quick apply":"Dobro","Try":"Slabije"}}};
 let lang=location.hash==="#sr"?"sr":"en";
