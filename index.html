@@ -386,7 +386,7 @@ function drawRoute(){if(!map||!map.getSource("route"))return;map.getSource("rout
   LG[mode].forEach((g,i)=>{if(g.m<4)return;const el=document.createElement("div");el.className="lg"+(mode=="pt"?" pt":"");el.textContent=g.m+" "+t("min");
     const c=RG?RG[mode][i].c[Math.floor(RG[mode][i].c.length/2)]:ll(g.p[Math.floor(g.p.length/2)]);
     legMarkers.push(new maplibregl.Marker({element:el}).setLngLat(c).addTo(map))})}
-function genPos(j){const g=J.filter(x=>x.generic);const i=g.indexOf(j),n=g.length,a=2*Math.PI*i/n;return [TERAZIJE[0]+0.0032*Math.sin(a),TERAZIJE[1]+0.0045*Math.cos(a)]}
+function genPos(j){const g=J.filter(x=>x.generic);const i=g.indexOf(j),n=g.length,a=2*Math.PI*i/n;return [TERAZIJE[0]+0.0075*Math.sin(a),TERAZIJE[1]+0.0105*Math.cos(a)]}
 function jobsFC(){return {type:"FeatureCollection",features:J.filter(j=>shown(j)&&!j.remote).map(j=>({type:"Feature",id:j.id,
   properties:{id:j.id,r:j.rating,gen:j.generic?1:0,col:colr(j.rating),tc:txt(j.rating),hot:(j.id===sel||j.id===hov)?1:0},
   geometry:{type:"Point",coordinates:ll(j.generic?genPos(j):j.pos)}}))}}
@@ -395,16 +395,16 @@ function drawMarkers(){if(!map||!map.getSource("jobs"))return;map.getSource("job
   if(homeMk)homeMk.remove();const rem=J.filter(j=>j.remote&&shown(j));const el=document.createElement("div");el.className="hm";el.title=HOMELBL[lang];el.setAttribute("role","button");el.tabIndex=0;
   el.innerHTML=`⌂${rem.length?`<b>${rem.length}</b>`:""}`;el.onclick=()=>{sel=null;card("home")};homeMk=new maplibregl.Marker({element:el}).setLngLat(ll(HOME)).addTo(map)}
 function addJobLayers(){
-  map.addSource("jobs",{type:"geojson",data:jobsFC(),cluster:true,clusterRadius:38,clusterMaxZoom:15,clusterProperties:{best:["max",["get","r"]]}});
+  map.addSource("jobs",{type:"geojson",data:jobsFC(),cluster:true,clusterRadius:30,clusterMaxZoom:12,clusterProperties:{best:["max",["get","r"]]}});
   const font=["Noto Sans Bold"];
-  map.addSource("genring",{type:"geojson",data:{type:"Feature",properties:{},geometry:{type:"LineString",coordinates:Array.from({length:61},(_,i)=>{const a=2*Math.PI*i/60;return [TERAZIJE[1]+0.0045*Math.cos(a),TERAZIJE[0]+0.0032*Math.sin(a)]})}}});
-  map.addLayer({id:"genring",type:"line",source:"genring",minzoom:14,paint:{"line-color":"#111","line-width":1.5,"line-dasharray":[2,2],"line-opacity":0.6}});
+  map.addSource("genring",{type:"geojson",data:{type:"Feature",properties:{},geometry:{type:"LineString",coordinates:Array.from({length:61},(_,i)=>{const a=2*Math.PI*i/60;return [TERAZIJE[1]+0.0105*Math.cos(a),TERAZIJE[0]+0.0075*Math.sin(a)]})}}});
+  map.addLayer({id:"genring",type:"line",source:"genring",minzoom:12,paint:{"line-color":"#111","line-width":1.5,"line-dasharray":[2,2],"line-opacity":0.6}});
   map.addLayer({id:"clu",type:"circle",source:"jobs",filter:["has","point_count"],paint:{"circle-color":["step",["get","best"],"#b4b4b4",60,"#f0c419",70,"#4caf5a",80,"#12824a"],"circle-radius":["step",["get","point_count"],16,5,20,15,25],"circle-stroke-color":"#fff","circle-stroke-width":3}});
   map.addLayer({id:"clu-n",type:"symbol",source:"jobs",filter:["has","point_count"],layout:{"text-field":["concat",["to-string",["get","point_count"]]," ",lang=="sr"?"oglasa":"jobs"],"text-font":font,"text-size":11,"text-allow-overlap":true},paint:{"text-color":["step",["get","best"],"#111",70,"#fff"]}});
   map.addLayer({id:"pts",type:"circle",source:"jobs",filter:["!",["has","point_count"]],paint:{"circle-color":["get","col"],"circle-radius":["case",["==",["get","hot"],1],17,13],"circle-stroke-color":["case",["==",["get","gen"],1],"#111","#fff"],"circle-stroke-width":2}});
   map.addLayer({id:"pts-n",type:"symbol",source:"jobs",filter:["!",["has","point_count"]],layout:{"text-field":["to-string",["get","r"]],"text-font":font,"text-size":11,"text-allow-overlap":true},paint:{"text-color":["get","tc"]}});
-  map.addLayer({id:"gen-lbl",type:"symbol",source:"genring",minzoom:14,layout:{"symbol-placement":"line","text-field":lang=="sr"?"Oglasi bez adrese, raspoređeni oko centra":"Ads without an address, spread around the centre","text-font":["Noto Sans Regular"],"text-size":11},paint:{"text-color":"#111","text-halo-color":"#fff","text-halo-width":2}});
-  map.on("click","clu",e=>{const f=e.features[0];e.preventDefault();map.getSource("jobs").getClusterExpansionZoom(f.properties.cluster_id).then(z=>map.easeTo({center:f.geometry.coordinates,zoom:Math.min(z+0.3,17)}))});
+  map.addLayer({id:"gen-lbl",type:"symbol",source:"genring",minzoom:12,layout:{"symbol-placement":"line","text-field":lang=="sr"?"Oglasi bez adrese, raspoređeni oko centra":"Ads without an address, spread around the centre","text-font":["Noto Sans Regular"],"text-size":11},paint:{"text-color":"#111","text-halo-color":"#fff","text-halo-width":2}});
+  map.on("click","clu",e=>{const f=e.features[0];e.preventDefault();map.getSource("jobs").getClusterExpansionZoom(f.properties.cluster_id).then(z=>map.easeTo({center:f.geometry.coordinates,zoom:Math.min(Math.max(z+1,map.getZoom()+1.5),16)}))});
   map.on("click","pts",e=>{e.preventDefault();pick(e.features[0].properties.id)});
   map.on("mousemove","pts",e=>{map.getCanvas().style.cursor="pointer";const id=e.features[0].properties.id;if(id!==hov){hov=id;drawRoute()}});
   map.on("mouseleave","pts",()=>{map.getCanvas().style.cursor="";hov=null;drawRoute()});
